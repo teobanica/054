@@ -1,0 +1,26 @@
+{
+  "title": "Hadamard matrices over random matrix algebras",
+  "description": "<p>Preprint (46 pages, PDF, LaTeX source and computational checks).</p><p>We study Hadamard matrices whose entries are continuous families of unitary matrices. For Fourier products of orders m and n with commuting entries along each row and column, the least matrix size realizing both universal quantum groups grows like log(m + n). At odd matrix size a real circulant must have square order, and we construct examples at every odd square. For every power of 2 from 8 onwards, a single real symmetric Hadamard matrix with entries of size 3 gives the full quantum permutation group for both rows and columns. Size 3 is optimal at order 8.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Codex 6.3"
+    }
+  ],
+  "keywords": [
+    "Hadamard matrices",
+    "random matrix algebras",
+    "quantum permutation groups",
+    "Hopf images",
+    "Diţă deformations",
+    "free wreath products",
+    "circulant Hadamard matrices",
+    "Pauli–Weyl model"
+  ]
+}
