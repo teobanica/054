@@ -1,0 +1,1742 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Hadamard matrices over random matrix algebras}
+\author{Teo 2.1 and Codex 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study Hadamard matrices over $M_d(C(X))$. Their quotient projections give balanced models of height $d$, which are stationary precisely for regular classical actions. For Fourier products we compute the Hopf images by a word test with scalar factors, and prove that the least matrix size realizing both universal groups with commuting lines has logarithmic growth. At odd matrix size a real circulant must have square order, and we construct examples at every odd square. We prove that the linear conjugates of the Pauli--Weyl group generate $S_{4^m}^+$. More generally, at order $2^r$ we obtain the full quantum permutation group in both directions from $r$ scalar circles, and for $r\geq3$ from just $2$ real matrices with commuting lines over $M_2(\mathbb C)$. We also study spectral bundles, the generation of the coefficient algebra, quantum colorings and the moments of the glow. For real matrices of order $4$ the third glow moment can vary with both quantum groups fixed.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Consider the following 2 matrices, with $q$ a phase and $U,V$ unitary matrices of the same size,
+\[
+ F_4^q=\begin{pmatrix}
+ 1&1&1&1\\1&-1&1&-1\\1&q&-1&-q\\1&-q&-1&q
+ \end{pmatrix},\qquad
+ H(U,V)=\begin{pmatrix}
+ U&1&U&1\\ U&-1&U&-1\\
+ 1&V&-1&-V\\ 1&-V&-1&V
+ \end{pmatrix}.
+\]
+The first matrix occurs in the study of continuous families of Hadamard matrices \cite{families}, and the second in the study of Hadamard matrices over noncommutative algebras \cite{nc}. Taking $U=1,V=q$ gives the first matrix. At the other extreme $U,V$ can generate a free group. What happens when $U,V$ depend continuously on a parameter?
+
+Let $X$ be a compact space and let $d\geq1$. We are interested in the case where our coefficient algebra is a random matrix algebra
+\[
+ A=M_d(C(X)),\qquad tr_d(a)(x)=\frac1d Tr(a(x)).
+\]
+Given a probability measure $\mu$ on $X$ we can integrate this last function. We will use the measure when computing moments, and keep the whole space $X$ when discussing generation. We denote the order of the Hadamard matrix by $N$, independently of $d$.
+
+The entries $H_{ia}$ of our matrix are unitaries in $A$, and $H/\sqrt N,H^t/\sqrt N$ are unitary. In the construction of Jones \cite{jones}, dividing row $i$ by row $j$ gives a vector, whose direction is of interest. Here there are 2 vectors and 2 projections
+\[
+ \begin{aligned}
+ z_{ij}&=(H_{ia}H_{ja}^*)_a,& P_{ij}&=z_{ij}z_{ij}^*/N,\\
+ w_{ij}&=(H_{ja}^*H_{ia})_a,& Q_{ij}&=w_{ij}w_{ij}^*/N .
+ \end{aligned}
+\]
+As in \cite{nc} we ask that $P,Q$ be magic in type I, that they agree in type II, and that the vectors agree in type III, with the same requirements for $H^t$. In type III the entries commute on each line. At $d=1$ the 3 notions coincide.
+
+Each of the 4 magic unitaries gives a model of Wang's quantum permutation group $S_N^+$ \cite{wang}. We denote the corresponding Hopf images by $G_H^P,G_H^Q,G_{H^t}^P,G_{H^t}^Q$, omitting the superscript in case of equality. We call an action wild when its group is $S_N^+$. A first question comes from the theory of universal models in \cite{universal}. How much of the Haar integration can be obtained by integrating the model itself?
+
+\begin{introthm}
+For any of the $4$ models of a Hadamard matrix of type I over $M_d(C(X))$ the action of its Hopf image $G$ is transitive and the model is balanced of height $d$. The following conditions are equivalent.
+\begin{enumerate}
+\item Some probability measure on $X$ gives the Haar state of $G$ by integration of the normalized matrix trace.
+\item The Haar moment of order $2$ of the main character is $N$.
+\item The action is the regular action of a classical group of order $N$.
+\end{enumerate}
+In this case every probability measure on $X$ works.
+\end{introthm}
+
+For a Di\c t\u a product \cite{dita} of Fourier matrices of finite abelian groups $B,C$, put $m=|B|,n=|C|$. The parameter array $T=(T_{ib})$ consists of $mn$ unitaries, and the formula is
+\[
+ L_{ia,jb}=\langle i,j\rangle\langle a,b\rangle T_{ib},
+ \qquad i,j\in B,\quad a,b\in C ,
+\]
+using symmetric nondegenerate bicharacters. In the scalar case \cite{families} the relevant relations are between characters of a torus. With matrix entries we have words in a free product. A word can give a scalar different from $1$, and this scalar must be retained. We give the general formula in Section 2.
+
+For the universal groups computed in \cite{nc} one can ask whether a single fiber suffices, and how big the matrices have to be. We write $\wr_*$ for the free wreath product of Bichon \cite{wreath}. Level $q$ on the parameters means $T_{ib}^q=1$.
+
+\begin{introthm}
+Let $m,n\geq2$. With unrestricted parameters, or at any prescribed level $q\geq2$, a single array over $M_2(\mathbb C)$ of type I gives
+\[
+ G_L^P=G_L^Q=C\wr_* B,\qquad
+ G_{L^t}^P=G_{L^t}^Q=B\wr_* C
+\]
+in the respective actions. In type III the least size realizing both universal groups is of order $\log(m+n)$, uniformly in the level, both for a single array and for families on arbitrary compact spaces. The row group is again $C\wr_* B$ except at level $2$ with $B$ of exponent $2$, where the word kernel is the intersection of the folding kernels in Section 4. The column rule exchanges $B,C$.
+\end{introthm}
+
+We give first a direct construction in size $2mn$, or $mn$ at level $2$. For the logarithmic estimate we use a list of rectangles which works for all reduced words, regardless of length. In the other direction the line commutations force a common relation at small matrix size. More precisely, for a family of type III of size $d$ realizing the universal groups, we prove
+\[
+ \max(m,n)\leq 2^{1+5d}.
+\]
+It is important here that the same relation works on all fibers, since a relation present at one point can disappear at another.
+
+For real circulants of type I, where the entries are self-adjoint, the parity of the matrix size matters. At even size all orders occur. At odd size the order must be a square, and for each odd $k\geq3$ we construct a circulant of order $k^2$ generating $M_k(C(\mathbb T^{(k-1)(k-2)/2}))$. For $k=3$ this gives a circle of real circulants of order $9$ over the $3$ by $3$ matrices. In general the 2 orders of the row quotient give quantum groups neither of which contains the other. The difference is visible in a word of length $k$, and the scalar factors run through all $k$-th roots of unity. Yet the 2 main characters have exactly the same law, with moments
+\[
+ c_p=\frac1k\int_{\mathbb T^k}|z_1+\ldots+z_k|^{2p}\,dz\qquad(p\geq1).
+\]
+The phases in this integral are independent even at $k=3$, where the matrix itself has only one free phase.
+
+The next question concerns the passage from one fiber to several. Take $V=\mathbb F_2^r$, write $x\cdot y$ for the usual pairing and consider the Walsh matrix $((-1)^{x\cdot y})$. For a nonzero vector $v$ and a nonzero linear form $f$ with $f(v)=0$, we have a circle through this matrix
+\[
+ H^{v,f}_{xy}(q)=(-1)^{x\cdot y}q^{f(x)(v\cdot y)},\qquad q\in\mathbb T ,
+\]
+where the $2$ bits in the exponent are read as $0,1$. Each circle has an invariant partition into pairs. We can make these partitions change by changing $v$.
+
+\begin{introthm}
+At order $N=2^r$, $r\geq2$, take the $r$ circles given by $v=e_i$, $f(x)=x_{i+1}$, with cyclic indices. Their union has
+\[
+ G_H=G_{H^t}=S_N^+ .
+\]
+One point of infinite order on each circle suffices. For $r=2m$, $m\geq2$, the group generated by all linear conjugates of the Pauli--Weyl group of \cite{nc} is $S_N^+$ as well.
+\end{introthm}
+
+This answers the question left open after \cite[Proposition 8.10]{nc}, where the first 4 moments were found to be $1,2,5,14$. In fact 2 distinct symplectic forms suffice. To apply \cite[Theorem 12.1]{universal} we first have to obtain $S_N$. For $r\geq3$ all affine permutations are even, since nonzero translations and elementary additions are products of $2^{r-1}$ and $2^{r-2}$ transpositions respectively. At $N=4$ the criterion uses the Lie algebra calculation of \cite{universal}. For $N\geq8$ it also uses the generation theorem of Brannan, Chirvasitu and Freslon \cite{bcf}, which relies on maximality at 5 points.
+
+Can we keep the entries real, in the sense $H_{ia}=H_{ia}^*$? The scalar real matrices form a finite set. Even with this restriction the choice $d=2$ allows angles to vary.
+
+\begin{introthm}
+For $N=2^r$, $r\geq3$, there is a real Hadamard matrix of type III over $M_2(C(X))$, with $X$ a disjoint union of $2$ closed intervals, satisfying
+\[
+ G_H=G_{H^t}=S_N^+,\qquad C^*(1,H_{ia}\mid i,a)=M_2(C(X)).
+\]
+For a single real matrix of type III with both actions wild, size $3$ suffices for all $r\geq3$ and is best possible at $N=8$.
+\end{introthm}
+
+At $N=8$ a connected space cannot work in size $2$. To reduce the number of components we use inversion in the field with $N$ elements. In size $3$ we combine this permutation with a symmetric deformation of the Walsh matrix realizing the same folded group in both directions.
+
+Finally, starting with a scalar sign matrix, one can ask how much freedom there is in the choice of $X$ if the coefficients are to generate the whole algebra. Put
+\[
+ s_k(d)=(k-b)a^2+b(a+1)^2,\qquad d=ka+b,\quad 0\leq b<k .
+\]
+This is the smallest sum of squares of $k$ ranks adding to $d$. Write $I^l=[0,1]^l$, with $I^0$ a point.
+
+\begin{introthm}
+Let $F$ be a scalar real Hadamard matrix of order $N\geq8$, and $d\geq2$. In the constant rectangle construction with $2$ rows and $N/2$ columns, the largest $l$ for which the entries can generate $M_d(C(I^l))$ is
+\[
+ l=d^2+1-s_2(d)-s_{N/2}(d).
+\]
+At order $q(q+1)$, for a prime power $q=3(4)$, one can obtain dephased real matrices of type III generating $M_d(C(I^l))$ for every $l\leq d^2+1-s_{(q+1)/2}(d)-s_q(d)$.
+\end{introthm}
+
+The bound in the first assertion concerns the indicated construction. For instance, for $d=2$ it gives one real parameter, independently of $N$. The second assertion gives at order $12$ the dimensions $1,2,3$ for $d=2,3,4$, respectively.
+
+At fixed $d$ existence alone reduces to a point, by evaluation and by taking constant matrices. We keep track of the algebra generated by the entries, the groups generated by the fibers and the choice of a probability measure.
+
+We follow the questions of \cite{nc}. Sections 1--4 concern the models, Fourier products, quantum permutations of columns and deformations. Sections 5--7 concern real and Butson matrices, spectral decompositions and scalar families. Sections 8--9 deal with wildness. Sections 10--11 concern cancellations, coefficient algebras and explicit orders. We end with quantum colorings and integration.
+
+\section{Quotient projections and integration}
+
+In the scalar spin model of Jones \cite{jones} the row quotients give lines in $\mathbb C^N$. When the entries are matrices the lines become $d$-dimensional spaces in $\mathbb C^N\otimes\mathbb C^d$. There is a preferred orthonormal frame on each space. This extra information will be useful when comparing our construction with general matrix models.
+
+We use $A=M_d(C(X))$ with $X$ compact and having at least one point. Scalar products are linear in the first variable. We write $\bar H=(H_{ia}^*)$, so that $H^*=\bar H^t$. Recall that a magic unitary is a square matrix of projections summing to the identity along each row and column.
+
+\begin{defn}
+A Hadamard matrix of type I is a matrix $H\in M_N(A)$ with unitary entries satisfying
+\[
+ HH^*=H^*H=H^t\bar H=\bar H H^t=NI_N ,
+\]
+such that the $4$ matrices $P(H),Q(H),P(H^t),Q(H^t)$ of the Introduction are magic. For type II we require $P=Q$ in both directions, and for type III we require $z=w$ in both directions. The matrix is dephased if $H_{i0}=H_{0a}=1$ for every $i,a$.
+\end{defn}
+
+In this definition $z_{ij}$ is a column of $N$ blocks. For instance, the map and its projection for the first model are given by
+\[
+ V_{ij}(x)\xi=\frac1{\sqrt N}(H_{ia}(x)H_{ja}(x)^*\xi)_a,\qquad
+ P_{ij}(x)=V_{ij}(x)V_{ij}(x)^* .
+\]
+Each $V_{ij}$ is an isometry. The row sums of $P$ and column sums of $Q$ follow from the Gram identities by multiplication. Thus agreement of the projections already gives magic. Equality of the vectors means commutation in each column, since the entries are unitary. Transposing gives commutation in each row. This is the original operator definition in \cite{original}.
+
+We have a simple way of recognizing the frames in a given model. Block indices in the range of the representation are denoted by $a,b$.
+
+\begin{prop}
+Suppose $E=(E_{ij})$ is magic over $M_N(A)$ and $(E_{ij})_{aa}=1/N$ for every $a,i,j$. Put $Z_{ij}(a)=N(E_{ij})_{a0}$. Then
+\[
+ Z_{ij}(0)=1,\qquad Z_{ij}(a)\in U(A),\qquad
+ N(E_{ij})_{ab}=Z_{ij}(a)Z_{ij}(b)^* .
+\]
+The only possible dephased matrix with $P(H)=E$ is $H_{ia}=Z_{i0}(a)$. For this matrix the equality $P(H)=E$ holds exactly when $Z_{ij}(a)Z_{jk}(a)=Z_{ik}(a)$ for all indices.
+\end{prop}
+\begin{proof}
+The trace gives $rank(E_{ij}(x))=d$. The first block column multiplied by $\sqrt N$ is an isometry, by the projection equation at $(0,0)$. Its range fills that of $E_{ij}$ by equality of ranks. This gives the formula and then unitarity by the diagonal condition in the finite matrix fibers. For a dephased matrix the first coordinate of each quotient is $1$. Thus its quotient must be $Z_{ij}(a)$, and these quotients satisfy the stated product rule. Conversely the rule gives $Z_{ii}(a)=1$ and $Z_{ij}(a)=Z_{i0}(a)Z_{j0}(a)^*$, as required.
+\end{proof}
+
+After this reconstruction one still has to test the other equations of the desired type. The preferred frames also give a short formula for the tensor tests. Write $u$ for the universal magic unitary, $\pi(u_{ij})=E_{ij}$ for any of the 4 models, and $G$ for its Hopf image in the sense of \cite{hopf}. For multi-indices $i,j$ of length $k$ put
+\[
+ T_k(x)_{i,j}=tr_{Nd}(E_{i_1j_1}(x)\ldots E_{i_kj_k}(x)).
+\]
+For $E=P$ this is $1/N$ times the normalized trace in size $d$ of the cyclic product of $V_{i_sj_s}^*V_{i_{s+1}j_{s+1}}$. This follows by moving the first rectangular factor around the trace. In particular at $d=1$ we recover the product of scalar products in \cite{families}.
+
+\begin{prop}\label{intersection}
+For any of the $4$ models, write $G_x$ for the group of the fiber and $P_k(G)=Fix(u^{\otimes k}|_G)$. We have
+\[
+ G=\langle G_x:x\in X\rangle,\qquad P_k(G)=\bigcap_{x\in X}\ker(1-T_k(x)).
+\]
+For a probability measure of full support this last space is also the kernel of $1-\int_X T_k(x)\,d\mu(x)$. In each degree at most $N^k-\dim P_k(G)$ points suffice for the intersection.
+\end{prop}
+\begin{proof}
+A quotient works for the model exactly when it works at every point. The same applies to the quotient imposing that a given tensor be fixed. For $U=\pi_x(u^{\otimes k})$ and a complex vector $\xi$ the squared error is
+\[
+ \sum_i tr_{Nd}\left|\sum_j U_{ij}\xi_j-\xi_i1\right|^2
+ =2\|\xi\|^2-2Re\langle T_k(x)\xi,\xi\rangle .
+\]
+This follows from unitarity, as in \cite{universal}. Faithfulness of the matrix trace and continuity give both kernel assertions. Starting with the whole space, choose a point decreasing the dimension whenever the intersection is still too large.
+\end{proof}
+
+For the main character $\chi=\sum_i u_{ii}$ put $c_k(G)=h(\chi^k)=\dim P_k(G)$, with $h$ the Haar state. For a transitive action, a model of size $Nd$ is balanced of height $d$ when $rank(\pi_x(u_{ij}))=Nd\,h(u_{ij})$ for all $i,j,x$, as in \cite{universal}.
+
+\begin{thm}\label{station}
+Every quotient model is balanced of height $d$ for its Hopf image, and $c_2(G)\leq N$. The following conditions are equivalent.
+\begin{enumerate}
+\item The model is stationary for some probability measure on $X$.
+\item We have $c_2(G)=N$.
+\item The $N$ projections of the first row occur in every row, each exactly once, in a pattern independent of $x$, and the $N$ permutations marking their positions form a group.
+\item The group $G$ is classical and acts regularly.
+\end{enumerate}
+When these conditions hold, the model is stationary for every probability measure.
+\end{thm}
+\begin{proof}
+Each $u_{ij}$ is nonzero since its model has rank $d$ everywhere. The fixed vectors of $u$ are constant, by multiplying their equations by $u_{ij}$. Thus $h(u_{ij})=1/N$ by averaging, and the rank is $Nd\,h(u_{ij})$, as in \cite{universal}. In particular $h(\chi)=1$, so $\chi\leq N$ gives the bound. On the other hand
+\[
+ \pi(\chi)=J_N\otimes I_d,\qquad tr_{Nd}(\pi(\chi)^2)=N ,
+\]
+where $J_N$ has all entries $1$. This gives the first implication.
+
+At equality we have $\sum_{i,j}h((u_{ii}-u_{jj})^2)=2N-2c_2(G)=0$. The Haar state is faithful on representative functions, hence all $u_{ii}$ agree. Applying the coproduct gives
+\[
+ \sum_a u_{ia}\otimes u_{ai}=\sum_b u_{jb}\otimes u_{bj}.
+\]
+Multiply on the left by $u_{ik}\otimes1$ and apply $Nh$ on the first leg. We obtain $u_{ki}=\sum_b Nh(u_{ik}u_{jb})u_{bj}$. These weights are positive or zero by traciality and sum to $1$. Since the $u_{bj}$ form a partition into nonzero projections, precisely one coefficient is $1$ and the others vanish. Thus every column consists of the same projections. Applying the antipode gives the row assertion. The algebra of representative functions is therefore commutative of dimension $N$. The resulting transitive action on $N$ points is regular.
+
+For a regular action each group element is specified by the image of any given point, so the generators are precisely the $N$ point masses in the indicated pattern. Conversely in (3) the model factors through the functions on that group, and each point mass is represented by a projection of rank $d$. It is faithful there and each normalized trace gives uniform measure. This proves all assertions.
+\end{proof}
+
+The agreement of the diagonal projections in the model does not in general pass to the Hopf image. For example even the wild scalar families of Section 8 have this agreement. In particular balancing and stationarity are quite different requirements here.
+
+Here is one family illustrating why we keep the 2 orders of multiplication. In the Walsh order $F=F_2\otimes F_2$ put
+\[
+ U=diag(1,q),\quad X_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ H(q)=diag(1,1,U,U)F\,diag(1,X_0,1,X_0).
+\]
+This is the circle version of the order $4$ example of \cite[Section 1]{nc}. The first quotient projections are the constant Walsh ones. For the other order, conjugating by $X_0$ in alternate columns exchanges the 2 diagonal entries of $U$. Thus $Q$ is the sum of the scalar models for $F_4^q,F_4^{\bar q}$ after removing row phases. For the transpose both quotients are symmetric in their row indices, so the automatic sums suffice. The Gram equation with reversed factors follows by cancellation within rows $1,2$ and $3,4$ for columns of opposite parity, and by ordinary Walsh orthogonality otherwise.
+
+Consequently $G_H^P$ is the regular Klein group throughout, while $G_H^Q$ for the circle is $\mathbb Z_2\wr_*\mathbb Z_2$ by Proposition~\ref{pair} below. At a root of unity $q$ of order $l$ the latter group has function algebra of dimension $4l/\gcd(l,4)$. Indeed the 2 rotation eigenvalues are $q^2,\bar q^2$, and their pairwise products generate the group of $q^4$. Thus even the stationarity question can have different answers for the 2 row models.
+
+\section{Fourier products and scalar relations}
+
+The Di\c t\u a construction \cite{dita} replaces a tensor product by a matrix
+\[
+ L_{ia,jb}=T_{ib}H_{ij}K_{ab}.
+\]
+Suppose the 3 coefficient algebras commute pairwise. For the row model $P$ put $D_{ij}=diag_b(T_{ib}T_{jb}^*)$. Grouping the factors in a row quotient gives
+\[
+ P_{ia,jb}(L)=P_{ij}(H)\otimes D_{ij}P_{ab}(K)D_{ij}^* ,
+\]
+where the matrix indices are tensored and the coefficients multiplied in $A$. For $Q$ the diagonal has entries $T_{jb}^*T_{ib}$. These formulas give type I for type I factors, and the bounds of \cite{nc}
+\[
+ G_L^E\subset G_K^E\wr_* G_H^E,\qquad
+ G_{L^t}^E\subset G_{H^t}^E\wr_* G_{K^t}^E,\qquad E=P,Q .
+\]
+Indeed the outer projections are obtained by summing over $b$, and summing over $j$ gives, for each $i$, a representation of the inner factor on orthogonal summands. These are Bichon's relations \cite{wreath}. The same calculation works when the 3 algebras act on separate tensor factors at the same parameter $x$.
+
+We specialize to $H=F_B,K=F_C$ as in the Introduction. Write $\Lambda=*_{i\in B} C$, denote its generators by $y^{(i)}$ and put $\alpha_s(y^{(i)})=y^{(i+s)}$. With $e_r$ the point masses of $C(B)$ the algebra and coproduct of the upper bound are
+\[
+ \begin{split}
+ \mathrm{Pol}(C\wr_*B)&=\mathbb C[\Lambda]\otimes C(B),\\
+ \Delta(e_t)&=\sum_{r+s=t}e_r\otimes e_s,\qquad
+ \Delta(g)=\sum_r ge_r\otimes\alpha_{-r}(g).
+ \end{split}
+\]
+Indeed the outer magic unitary has entries $e_{i-j}$ and every copy of the inner algebra commutes with them all. Fourier inversion identifies each copy with $\mathbb C[C]$. The intermediate outer index in the coproduct is $i-r$ on the summand $e_r$, giving the shift displayed above.
+
+On this summand the first Fourier projection has rank one. On the remaining space the group representation at $x$ is
+\[
+ \rho_{r,x}(y^{(i)})=D_{i,r}(x)(\lambda_y\otimes I_d)D_{i,r}(x)^*,
+ \qquad D_{i,r}=diag_c(d_{i,c}),\quad \lambda_y e_c'=e_{c+y}' .
+\]
+Here $e_c'$ are the coordinate vectors, and $d_{i,c}$ depends on $r$ and the model. The 2 choices are
+\[
+ d_{i,c}=T_{ic}T_{i-r,c}^*\quad(P),\qquad
+ d_{i,c}=T_{i-r,c}^*T_{ic}\quad(Q).
+\]
+In fact the spectral projections of the shifts are precisely the Fourier projections. For a word $g=y_1^{(i_1)}\ldots y_l^{(i_l)}$ start at $c_l$ and set $c_{j-1}=c_j+y_j$. The only occupied block in column $c_l$ is at $c_0$, with value
+\[
+ d_{i_1,c_0}\left(\prod_{j=1}^{l-1}d_{i_j,c_j}^*d_{i_{j+1},c_j}\right)d_{i_l,c_l}^* .
+\]
+Thus all the tests below involve ordinary matrices of size $d$.
+
+The word computation in \cite{nc} assumes that the group parameters can be specialized simultaneously to $1$. For a given family there need be no such point. Even the relation for a single rotation at order $4$ can have a minus sign on one summand. We keep track of the scalar in each summand.
+
+\begin{defn}
+Let $K$ consist of the words $g\in\Lambda$ for which there are phases $\eta_r(g)$ such that
+\[
+ \rho_{r,x}(g)=\eta_r(g)I_{nd},\qquad
+ \rho_{s,x}(\alpha_{-r}g)=\frac{\eta_{r+s}(g)}{\eta_r(g)}I_{nd}
+\]
+for every $r,s\in B$ and $x\in X$, with $\eta_0(g)=1$.
+\end{defn}
+
+In particular the phases are independent of $x$. To see why the second condition occurs, a product of representations on summands $r,s$, composed with the coproduct, evaluates $g$ by the tensor product of the 2 matrices in the definition.
+
+\begin{thm}\label{word}
+For arbitrary continuous unitary parameters the subgroup $K$ is normal and invariant under the $\alpha_s$. The Hopf image is obtained on representative functions by imposing just
+\[
+ ge_r=\eta_r(g)e_r\qquad(g\in K,\ r\in B).
+\]
+For each $r$ the elements $ge_r$, with $g$ ranging through representatives of $\Lambda/K$, form a basis of that summand. For $k\geq1$ we have
+\[
+ c_k=\frac1m\#\{(i_1,y_1,\ldots,i_k,y_k)\in(B\times C)^k:
+                y_1^{(i_1)}\ldots y_k^{(i_k)}\in K\}.
+\]
+The rule holds for either row model and, after transposition, for both column models.
+\end{thm}
+\begin{proof}
+A path of increments $r_1,\ldots,r_l$ and points $x_1,\ldots,x_l$ represents $g$ by
+\[
+ \bigotimes_{j=1}^l\rho_{r_j,x_j}(\alpha_{-s_{j-1}}g),
+ \qquad s_j=r_1+\ldots+r_j,\quad s_0=0 .
+\]
+It is supported on $e_{s_l}$ and factors through the Hopf image. Call a path closed if $s_l=0$. The subgroup $K$ is exactly the intersection of the group kernels for closed paths. Indeed the displayed factors for $g\in K$ are scalars with product $\eta_{s_l}(g)$. Conversely attach to any path ending at $r$ a fixed return step $-r$. If the result acts as the identity, the 2 tensor factors are inverse scalars. This follows by diagonalizing the 2 unitaries. Thus the original path acts by a scalar depending only on $r$. Paths of lengths $1,2$ give exactly the definition.
+
+This proves normality. Inserting a closed path between a step $r$ and a return step $-r$ shows that it kills $\alpha_{-r}g$ as well, by comparison with the path without the insertion. Hence $K$ is invariant. Each $\eta_r$ is a character of $K$, invariant under conjugation by $\Lambda$, and
+\[
+ \eta_{r+s}(g)=\eta_r(g)\eta_s(\alpha_{-r}g).
+\]
+Consequently the proposed relations give a Hopf quotient. Substitution gives the coproduct, the counit uses $\eta_0=1$, and the antipode uses $\eta_{-r}(\alpha_{-r}g)=\eta_r(g)^{-1}$ and $S(g)=\sum_r e_r\alpha_{-r}(g^{-1})$. The defining representation factors through this quotient, so the relations hold in the Hopf image.
+
+To check independence take a finite list $g_1,\ldots,g_a$ in distinct cosets. For each pair choose a closed path distinguishing them. Take the direct sum of these representations and the counit, and denote its normalized trace by $\phi$. We have
+\[
+ |\phi(g_i^{-1}g_j)|<1\qquad(i\ne j),
+\]
+since the corresponding unitary has the eigenvalue $1$ and is different from the identity. On $e_0$ convolution gives ordinary powers of these values. Append any fixed step ending at $r$ after $l$ copies of this direct sum. The Gram matrix of the images of $g_i e_r$ for the resulting normalized trace tends to the identity as $l\to\infty$. This proves independence. Spanning follows by reduction modulo $K$.
+
+Finally the functional taking $ge_r$ to $\eta_r(g)/m$ for $g\in K$, and to zero otherwise, is bi-invariant by the coproduct and the basis just proved. Fourier inversion gives $\chi=e_0\sum_{i,y}y^{(i)}$. Taking its powers proves the formula.
+\end{proof}
+
+There is an important difference between a continuous family and a general analytic family of subspaces. Even lines varying analytically can have zero intersection without any line being zero. In the present problem the possible scalar factors are discrete.
+
+\begin{thm}\label{generic}
+Suppose the Fourier parameters are real analytic on a connected real analytic manifold $X$. Outside a countable union of proper real analytic zero sets a single point gives all $4$ Hopf images of the family. On a compact connected analytic curve every infinite subset gives the same $4$ groups as $X$.
+\end{thm}
+\begin{proof}
+A word giving a scalar has total displacement $\sum_j y_j=0$. The determinant of its matrix is the determinant of $\lambda_{\sum_j y_j}\otimes I_d$, since all conjugations disappear. Thus every scalar in the test belongs to $\mathbb Z_{nd}$, the group of $nd$-th roots of unity. For a fixed word there are only finitely many candidate lists. Each list gives finitely many analytic equations. Discard the zero sets of the systems which fail somewhere, for all words and models. The identity theorem and Baire's theorem give a dense complement. On this complement the words and their phases are precisely the common ones. On a compact connected analytic curve a proper such zero set is finite, proving the last assertion by the same test.
+\end{proof}
+
+For $d=1$ the word test can be written additively. For example let $T_{ic}=z^{a_{ic}}$ on a torus, with integer exponent vectors $a_{ic}$. In the block formula the exponent is
+\[
+ \sum_{j=1}^l
+ (a_{i_j,c_{j-1}}-a_{i_j-r,c_{j-1}}-a_{i_j,c_j}+a_{i_j-r,c_j}).
+\]
+For zero displacement this must vanish for every start, $r$ and common translate of the $i_j$. Indeed the torus contains the trivial point. For a translate of the torus one must in addition test the constants. This gives the connection with the Fourier components in \cite{families}. On the grid of $q$-th roots one simply reduces the exponents modulo $q$. If all coordinates of $a_{ic}$ have absolute value at most $M$, then $q>4kM$ gives exact agreement of the moments through degree $k$ with those of the torus.
+
+\section{Quantum permutations and deformations}
+
+For a scalar Hadamard matrix $F$ let $u$ be a magic unitary of the same order over $A$. Multiplication $L=Fu$ preserves both unitary conditions, by transposing with scalar coefficients. Orthogonality in a column of $u$ gives
+\[
+ P_{ij}(L)=Q_{ij}(L)=u^t(P_{ij}(F)\otimes1)u .
+\]
+Thus one only has to test the transpose. In \cite{nc} this test was made simultaneously over all coefficient algebras. We can now ask at which matrix size each obstruction appears.
+
+\begin{thm}\label{permutations}
+Let $N\geq4$ and let $F$ be a scalar Hadamard matrix. For $Fu$ to be of type I for every magic unitary over $M_d(C(X))$, the necessary and sufficient conditions are as follows.
+\begin{enumerate}
+\item For $d=1$ there is no further condition.
+\item For $d=2,3$ we must have $N=4$ and $F$ must be real after multiplication of its rows by phases.
+\item For $d\geq4$ we must have $N=4$ and $F=D(J-2R)$ with $D$ diagonal unitary and $R$ a permutation matrix.
+\end{enumerate}
+For type III the last condition applies already at $d=2$.
+\end{thm}
+\begin{proof}
+It suffices to work at a point, since constant examples are available and tests at smaller size can be padded with permutations. For $d=1$ the assertion follows from ordinary column permutations.
+
+Use 2 disjoint blocks $\left(\begin{smallmatrix}p&1-p\\1-p&p\end{smallmatrix}\right)$ and the same block with $q$, with $p,q$ noncommuting rank one projections in dimension $2$. On columns $a,b,c,e$ the column sum test of \cite[Section 3]{nc} gives
+\[
+ (F_{ia}-F_{ib})(\bar F_{ja}-\bar F_{jb})
+ (\bar F_{ic}F_{jc}-\bar F_{ie}F_{je})=0\qquad(i\ne j).
+\]
+Indeed the uncancelled operator factor is $pq(1-p)+(1-p)qp\ne0$. At least 2 rows differ on $a,b$. For any 2 such rows the quotient is constant off $a,b$. Orthogonality implies $N-2\leq2$, with equality forcing the other 2 terms to be the opposite phase. Hence $F_{ia}/F_{ib}$ takes just one value other than $1$, necessarily $-1$ by column orthogonality. Varying the pair gives reality after row phases.
+
+At order $4$ orthogonal sign rows differ twice. If their common parity of minus signs is odd we obtain $J-2R$ after row signs. This works even for type III since $J-2Ru$ has commuting entries on every line. For even parity we obtain the Walsh matrix up to row signs and permutations. Its balanced rows fail row commutation for a suitable choice of the 2 blocks. In dimension $4$ the quaternion magic unitary of \cite[Section 3]{nc}, given by the lines through $e_i(\mathbf i+\mathbf j+\mathbf k)e_j$ in the quaternion basis, gives a nonzero off-diagonal entry $-8/27$ in a column sum of $P(L^t)$. This excludes even parity for $d\geq4$.
+
+It remains to check the Walsh matrix in dimensions $2,3$. By \cite[Proposition 3.1]{four} the irreducible representations of $C(S_4^+)$ have dimensions $1,2,4$. In dimension $2$ the rank one entries in the magic unitary form cycles in the bipartite graph of rows and columns, with projections alternating between $p,1-p$ around each cycle. Indeed each line containing one such entry contains just one other. A single cycle gives commuting entries. The only other possibility is 2 blocks as above.
+
+After permutations and row signs the columns of $L$ are then
+\[
+ (1,1,\pm A,\pm A)^t,\qquad(1,-1,\pm B,\mp B)^t,
+ \qquad A=2p-1,\quad B=2q-1 .
+\]
+For a fixed column the quotients with the other columns, including itself, give the constant vector, $(1,1,-1,-1)^t$ and the 2 vectors $(1,-1,\pm C,\mp C)^t$ with $C=AB$ or $BA$. These are orthogonal with squared norm $4$ in either order. This proves magic and finishes the proof.
+\end{proof}
+
+For the master Hadamard matrices of Avan, Fonseca, Frappat, Kulish, Ragoucy and Rollet \cite{master} the same distinction arises before and after the magic test. For consecutive powers $H_{ia}=U_i^a$, $U_0=1$, the Gram equations say $H=pF_N$ with $p=1\oplus v$ magic. Indeed the constant row forces the other spectra into $\mathbb Z_N-\{1\}$, and compressing the inner products between spectral projections gives column orthogonality of $p$. At $N\geq5$ the preceding test on the 4 nonzero indices $1,2,3,4$ and Fourier rows $1,2$ already fails at size $2$. In type III the column of first powers forces all the $U_i$ to commute.
+
+We next look at a dephased scalar family $F(x)$. In logarithmic coordinates $H_{ia}(t)=F_{ia}\exp(itY_{ia}+O(t^2))$ let $D(F(x))$ be the dephased real defect space of Tadej and \.Zyczkowski \cite{defect}, with equations
+\[
+ \sum_a F_{ia}(x)\bar F_{ja}(x)(y_{ia}-y_{ja})=0,\qquad
+ y_{0a}=y_{i0}=0 .
+\]
+Taking continuous sections is important at a jump of dimension.
+
+\begin{prop}
+The linearized dephased type I equations along $F$ have solution space
+\[
+ \{Y\in C(X,(M_d(\mathbb C)_{sa})^{N^2}):
+ Y(x)\in D(F(x))\otimes_{\mathbb R} M_d(\mathbb C)_{sa}\}.
+\]
+On a constant defect locus of defect $a$ this is locally a bundle of real rank $ad^2$. Along the whole circle $F_4^q$ it is free of rank $d^2$ over $C(\mathbb T,\mathbb R)$, and every section there integrates.
+\end{prop}
+\begin{proof}
+At scalar entries each differentiated monomial has just one matrix factor. Expanding in a fixed self-adjoint basis gives the scalar linearization in each coordinate, as in \cite{nc}. The magic equations have no additional linear part, since over scalars their sums follow from the Gram equations. Local frames follow by solving with a fixed maximal minor.
+
+For the circle the scalar space off $q=\pm1$ is generated by the indicator of the lower 2 rows in the 2 columns containing $q$ up to sign \cite{families}. Continuity forces the same form at the 2 real points. Replacing $q$ by $q\exp(itY(q))$ for any continuous self-adjoint matrix $Y$ gives the integration.
+\end{proof}
+
+At a constant Walsh matrix the answer changes. In the ordering with diagonal $1$ in the lower square, the logarithms in a uniform neighborhood have lower square
+\[
+ \begin{pmatrix}B+C&C&B\\ C&A+C&A\\ B&A&A+B\end{pmatrix},
+ \qquad AB=BC=CA=0,
+\]
+by \cite[Section 3]{nc}, with $A,B,C$ now continuous self-adjoint matrices. The linearized problem drops the product equations. For example $A=B=I_d,C=0$ gives no curve, whereas $A=p(x),B=1-p(x),C=0$ gives one for every continuous projection. In the latter example one can go in 2 different scalar directions over the same point. We return to the problem of choosing bases for these summands in Section 6.
+
+\section{Commutators and finite matrix sizes}
+
+For unitaries $a,b$ put $c(a,b)=a^*bab^*$. Dividing a quotient vector by its initial coordinate on the right leaves its projection unchanged. Thus 2 quotient vectors have the same projection exactly when their coordinates differ by a common right factor. Applied to $z,w$ this gives
+\[
+ c(H_{ia},H_{ja})\ \hbox{independent of }a,\qquad
+ c(H_{ia},H_{ib})\ \hbox{independent of }i
+\]
+as the type II test under the Gram equations. In type III all these constants are $1$. In particular types II and III coincide for dephased matrices. If a commutator is scalar in each fiber its determinant makes it a locally constant $d$-th root of unity.
+
+For Fourier products the tests are exactly the same on $T$, since all Fourier factors are scalar. Our aim is to realize at a fixed size the groups of the universal parameter arrays of \cite{nc}. We first give a useful form of the word argument.
+
+\begin{lem}\label{free}
+Fix $r\ne0$. Assume the differences $d_{i,c}$ in each column are distinct and different from $1$. Suppose the groups generated in the different columns form their free product, with no nonidentity reduced product scalar. Then $G_L^E=C\wr_*B$ for the model under consideration.
+\end{lem}
+\begin{proof}
+In the block formula of Section 2 a reduced word has neighboring copy indices distinct and all steps nonzero. The 2 end factors and each interior pair are nonidentity elements in successive different columns. Thus even when the path returns, the resulting block cannot be scalar. Theorem~\ref{word} gives $K=\{1\}$.
+\end{proof}
+
+For type I the parameter entries can be independent. We recall the elementary conjugation argument behind the free product construction of \cite{universal}, related to the method of Shalen \cite{shalen}.
+
+\begin{prop}
+For type I, a single array of unitaries of size $2$ realizes the full free wreath products in both directions for both quotient orders, even at any prescribed level $q\geq2$.
+\end{prop}
+\begin{proof}
+Take $mn$ independent conjugates of $diag(1,w)$, where $w$ has order $q$ or infinite order. We claim that almost every choice gives a projectively faithful representation of the free product of the cyclic groups, meaning that no nonidentity word is scalar.
+
+To add a factor, fix a cyclically reduced mixed word and write its image as
+\[
+ A_1D B_1D^{-1}\ldots A_lD B_lD^{-1},\qquad D=diag(z,1).
+\]
+Here the $A_j$ belong to the old group and the $B_j$ are nontrivial powers from the new one. By separate changes of basis we can arrange $(A_j)_{21}(B_j)_{12}\ne0$ for all $j$, since the finitely many matrices are nonscalar. The coefficient of $z^l$ in the trace is the product of these entries. The determinant is constant, so the trace squared cannot be identically $4$ times the determinant. Thus scalarity is a proper analytic condition on the conjugations. Induction, cyclic reduction and the countability of the words prove the claim.
+
+The differences in either order are reduced words of length $2$, distinct for fixed $r\ne0$ even for involutions. The column groups are free factors, and the same holds after transposition. Apply Lemma~\ref{free}.
+\end{proof}
+
+In contrast, for scalar parameters the kernel of the summation $\Lambda\to C$ acts by diagonal matrices. Its commutator subgroup is killed in every summand, also after translating the copies. This rules out the full group except when $m=n=2$. Indeed for $m\geq3$ the words $y^{(1)}(y^{(0)})^{-1}$ and $y^{(2)}(y^{(0)})^{-1}$ do not commute, for $y\ne0$ and 3 distinct copies. For $m=2,n>2$ use 2 different nonzero $y$ in the first word. The 2 products in opposite orders have distinct reduced forms. At $m=n=2$ finite scalar level still gives a finite image by the monomial formula.
+
+For commuting lines we need a different construction. We use $q=\infty$ to allow unrestricted powers and choose $w$ of the indicated order, taking an algebraic phase of infinite order, for instance $(3+4i)/5$, when $q=\infty$. Put $h=1$ at $q=2$ and $h=2$ otherwise.
+
+\begin{lem}\label{gram}
+There are unitaries $T_{ic}$ of order $q$ in dimension $hmn$, commuting in every row and column, with the following property. In column $c$ put
+\[
+ B_c=\left\{\prod_i T_{ic}^{a_i}:\sum_i a_i=0\right\},
+\]
+with exponents modulo $q$ at finite level. Each column has no relations besides commutation and the prescribed powers. The $B_c$ generate their free product projectively faithfully. Both assertions hold also for rows.
+\end{lem}
+\begin{proof}
+Take a basis $v_{ic,s}$, with $1\leq s\leq h$, whose Gram matrix has diagonal $1$ and off-diagonal entries
+\[
+ \langle v_{ic,s},v_{jb,t}\rangle=
+ \begin{cases}
+ 0&i=j\ \text{or}\ c=b,\\
+ u&i\ne j,\ c\ne b .
+ \end{cases}
+\]
+Here $u>0$ is transcendental and smaller than $1/(hmn)$, so strict diagonal dominance gives positivity. On the vectors of cell $(i,c)$ let $T_{ic}$ have eigenvalues $w,w^{-1}$, using just $-1$ if $h=1$. Let it be the identity on the orthogonal complement of this cell. Orthogonality along lines gives all the assertions about a single line.
+
+Consider a reduced product $b_1\ldots b_l$, with $1\ne b_j\in B_{c_j}$ and $c_j\ne c_{j+1}$. Each $b_j$ is the identity plus a sum of rank one projections on its column vectors with coefficients $w^{\pm a_i}-1$. The support in rows has at least $2$ members by the sum condition.
+
+Apply the product to a basis vector from a column different from $c_l$ and add all coordinates in the given basis. This is a polynomial in $u$ of degree at most $l$. A contribution of degree $l$ chooses one projection from every factor and changes row at every step, starting with the input row. Such paths exist since there are at least $2$ choices before excluding the preceding row. For each fixed path of rows the sum over the internal labels $s$ gives a product of strictly negative numbers
+\[
+ w^{a_i}+w^{-a_i}-2\quad(h=2),\qquad -2\quad(h=1)
+\]
+at the successive occupied cells. Thus the leading coefficient is nonzero. The polynomial has algebraic coefficients and its value is transcendental. A scalar multiple of the identity would have algebraic scalar by taking determinants. This contradiction proves the assertion. The Gram matrix is symmetric in the 2 sets of indices, so the proof applies in both directions.
+\end{proof}
+
+The use of 2 eigenvalues prevents cancellation between paths at odd level. This construction needs freeness only for the indicated subgroups. We make no assertion about faithfulness on the whole group given by the commutations along lines.
+
+\begin{thm}\label{fold}
+For the array of Lemma~\ref{gram} the row group is $C\wr_*B$ unless $q=2$ and $B$ has exponent $2$. In that case the word subgroup is
+\[
+ K=\bigcap_{0\ne r\in B}\ker\beta_r,\qquad
+ \beta_r:*_{i\in B}C\to *_{i\in B/\langle r\rangle}C,
+ \qquad y^{(i)}\to y^{(i+\langle r\rangle)}
+\]
+with all phases $1$. These groups are maximal among type II parameters at the indicated level. The column assertions exchange $B,C$.
+\end{thm}
+\begin{proof}
+In a column the difference has exponent vector $e_i-e_{i-r}$. These vectors are nonzero and distinct unless $q=2$ and $2r=0$. If possible choose a nonexceptional $r$ and use Lemma~\ref{free}. Otherwise the differences agree precisely in pairs $i,i+r$. On the folded free product the same reduced word test excludes every nontrivial word from acting by a scalar. The folding kernels are translation invariant and contained in the kernel of the total displacement. This proves the formula including $r=0$.
+
+For arbitrary type II parameters at level $2$, $(T_{ic}T_{i-r,c})^2=R$ is independent of $c$. Thus $D_{i+r,r}=D_{i,r}(I_n\otimes R^{-1})$. The last factor commutes with the shifts, giving the same folding. This proves maximality.
+\end{proof}
+
+For clarity, the intersection is nontrivial. Fix $y\ne0$ and form the words $h_a=y^{(0)}(y^{(a)})^{-1}$ for $a\ne0$. Take their successive left-nested commutators, starting with the first word. Each folding kills one argument and hence the result. The result survives in the free product since at each step a new copy separates a nontrivial old word from its inverse. For $m=2$ the quotient simply identifies the 2 copies. The theorem supplies a single finite matrix realization of the universal calculation in \cite{nc} in all cases.
+
+How much of the size $hmn$ is really needed? In the preceding proof we have asked for the whole group of differences in a column to be independent of the corresponding groups in the other columns. In computing a block of a word we use very few entries of each column at a time. We will take advantage of this observation.
+
+Fix $m,n\geq2$ and let $q=2,3,\ldots,\infty$, with $q=\infty$ meaning that we impose no power relations. Let $d_q(B,C)$ be the least size of a single type III parameter array giving both groups of Theorem~\ref{fold}. We use $\delta_q(B,C)$ for the least size when we allow an arbitrary compact parameter space. Thus $\delta_q(B,C)\leq d_q(B,C)$. We will prove that both numbers have logarithmic order, uniformly in $q$.
+
+We first need a family of rectangles in $B\times C$. In the next lemma disjointness of rectangles in both coordinates means that their row sets are disjoint and their column sets are disjoint.
+
+\begin{lem}\label{rectangles}
+There is a list of at most $K\log(m+n)$ rectangles, with $K$ absolute, having the following property. Take a sequence of columns $c_1,\ldots,c_p$ with consecutive terms different, and in column $c_j$ mark a set $S_j$ of $2$ to $4$ rows. There are rectangles from the list, one for each $j$, containing exactly one of the marked cells of column $c_j$, with consecutive rectangles disjoint in both coordinates. The same list works with rows and columns exchanged.
+\end{lem}
+\begin{proof}
+Put $M=m+n$. We use $L$ functions from the disjoint union of the index sets to $\{1,\ldots,256\}$ such that on any set of at most $10$ indices at least half the functions are injective. Here $L$ can be taken to be a multiple of $4$ of order $\log M$. Indeed for independent random functions with uniform values, on a fixed set the probability of failure for one function is at most $45/256$. The probability that some set has at least $L/2$ failures is at most
+\[
+ M^{10}2^L(45/256)^{L/2}.
+\]
+We have counted sets by lists of length $10$, allowing repetitions. The bound is less than $1$ for $L$ a sufficiently large multiple of $\log M$.
+
+On these $L$ indices take a directed graph with at most $33L$ edges, including the loops, such that from any $L/4$ vertices to any $L/4$ vertices there is an edge. Indeed take $32L$ independent uniform ordered pairs. The probability of missing some such pair of sets is at most $4^L(15/16)^{32L}<1$. Add the loops.
+
+For each edge $(s,t)$ use the partition of the rows by the pair of values of functions $s,t$, and the analogous partition of the columns. Include all products of parts in our list. There are at most $256^4$ per edge. To see the point of using the graph, let $E_1,\ldots,E_l$ be any sets of vertices of size at least $L/2$. We can choose $s_j\in E_j$ forming a directed path. Indeed at least $L/4$ choices are reachable at each stage, since fewer than $L/4$ vertices can be missed by the outgoing edges of the preceding reachable set.
+
+Now choose $i_j\in S_j$ with consecutive choices different. For the gap between positions $j$ and $j+1$ take as $E_j$ the functions injective on
+\[
+ S_j\cup S_{j+1}\cup\{c_j,c_{j+1}\}.
+\]
+There are at most $10$ indices here. Choose a path through these sets and repeat the first and last vertices at the ends. At position $j$ use the rectangle of the edge $(s_{j-1},s_j)$ containing $(i_j,c_j)$. It excludes all other marked rows there. Consecutive rectangles use a common function separating both the chosen rows and the columns. This proves the assertion, with a single good loop sufficing for $p=1$. The argument is symmetric.
+\end{proof}
+
+We pass from rectangles to unitaries commuting along lines. The next construction uses the same $h,w$ as in Lemma~\ref{gram}. In particular the example at level $2$ will have real symmetric entries.
+
+\begin{prop}\label{smallupper}
+A single type III array of size at most $K'\log(m+n)$ realizes both groups of Theorem~\ref{fold}, with $K'$ independent of the level.
+\end{prop}
+\begin{proof}
+Take $h$ basis vectors per rectangle of Lemma~\ref{rectangles}. Take them of norm $1$, with scalar product $u$ between vectors of rectangles disjoint in both coordinates, and zero otherwise for distinct vectors. As before take $u$ transcendental, positive and smaller than the reciprocal of the dimension. Define $U_R$ on the vectors of rectangle $R$ by the eigenvalues $w,w^{-1}$, or just $-1$ for $h=1$, and extend by the identity on the orthogonal complement. Put
+\[
+ T_{ic}=\prod_{R\ni(i,c)}U_R .
+\]
+All rectangles meeting a given row have mutually orthogonal spaces, and likewise for a column. This proves the line commutations and the power conditions.
+
+Consider a product of the following form, with consecutive columns different,
+\[
+ b_1\ldots b_p,\qquad b_j=\prod_i T_{i,c_j}^{a_{ij}},
+\]
+where the exponents in each factor have support $S_j$ of size $2$ to $4$, counted modulo $q$ at finite level. For $p\geq2$ we claim that the product is nonscalar. In $b_j$ the exponent on a rectangle containing column $c_j$ is the sum of the exponents on its rows. In particular it is nonzero on the rectangle selected by Lemma~\ref{rectangles}.
+
+For $p\geq2$ apply the product to one of the vectors of the selected penultimate rectangle. As in Lemma~\ref{gram}, add the coordinates in the given basis. The coefficient of $u^p$ comes from paths choosing an active rectangle at each step, disjoint in both coordinates from the previous one, starting with the input rectangle and reading from right to left. At least one such path exists by our choice of input. For each path summation over the eigenvalue labels gives a product of $p$ strictly negative numbers, since an active exponent $a$ contributes $w^a+w^{-a}-2$ or $-2$. Thus the leading coefficient cannot vanish. The determinant argument of Lemma~\ref{gram} excludes a scalar.
+
+Now take a nontrivial reduced word, after folding if required, and compute its block as in Section 2. Choose $r$ as in Theorem~\ref{fold}, using each $r\ne0$ in turn in the folded case. The end factors have exponent vectors of the form $\pm(e_i-e_{i-r})$. Each interior factor has exponent vector
+\[
+ (e_j-e_{j-r})-(e_i-e_{i-r}),
+\]
+nonzero by reduction in the indicated free product. All these vectors have sum zero and at most $4$ nonzero coordinates, so each has at least $2$. There are at least $2$ factors. The claim excludes every extra scalar relation, and the same proof applies to the transpose.
+\end{proof}
+
+For the converse we need a common relation for a long list of products. For a finite set $I$ let $F(I)$ be the subgroup of the free group on $x_i$, $i\in I$, generated by the differences $x_ix_j^{-1}$. On fixing $o\in I$ the elements $x_ix_o^{-1}$, $i\ne o$, form a free basis, by changing the original free generators. In particular $F(J)\subset F(I)$ for $J\subset I$.
+
+We use the elementary fact that finitely many nontrivial normal subgroups of a nonabelian free group have nontrivial intersection. Indeed take a nonidentity element from each of the first $2$ groups. We can conjugate the second so that the commutator is nontrivial, and proceed by induction. To see the conjugation assertion, a nonidentity element acts on the Cayley tree by translation along a unique axis. Commuting elements preserve this axis, and we can move the second axis off the first by left translation.
+
+\begin{lem}\label{law}
+Let $b\geq1$. For $|I|>2^{1+(b+1)d}$ there is a fixed nonidentity word in $F(I)$ which is trivial for every substitution
+\[
+ x_i=z_i U_{i1}\ldots U_{ib},\qquad z_i\in\mathbb T ,
+\]
+where the $U_{ij}$ are unitaries of size $d$ commuting on every row and column of this rectangular array.
+\end{lem}
+\begin{proof}
+For $b=1$ or $d=1$ use the commutator of $2$ different basis elements. Otherwise diagonalize the first column simultaneously. For each $i$ we make a cut of this basis using whole eigenspaces of $U_{i1}$. If one eigenspace has dimension $>2d/3$, take it. Otherwise take a union of dimension between $d/3$ and $2d/3$. This is possible by taking one part in that range or by adding small parts until first reaching $d/3$.
+
+There are at most $2^d$ subsets of the basis. Thus some $J\subset I$ of size $>2^{1+bd}$ uses the same cut. For $i\in J$ all the factors of $x_i$ preserve both spaces, by commutation within the row. Their restrictions still commute along rows and columns. On any space of dimension $d'\leq2d/3$ we have
+\[
+ (b+1)d'\leq bd
+\]
+since $b\geq2$. On a larger space the first factor is scalar and can be absorbed into $z_i$, so $b$ decreases by one. In either case induction on $b+d$ gives a nontrivial word in $F(J)$ which is trivial on that space. Ignore a zero space.
+
+For each possible $J$ and each choice of dimensions and inductive cases first intersect the normal closures of the words for the 2 spaces inside $F(J)$. A nonidentity word in this intersection is the identity on the whole space, since all the generators with indices in $J$ preserve the cut. Fix one such word for each possibility. There are finitely many, so we can now intersect their normal closures inside $F(I)$. Any nonidentity word in this last intersection works for all substitutions.
+\end{proof}
+
+Here the order of the intersections matters. The unitaries with indices outside $J$ need not preserve either space. We can now compute the order of magnitude of the minimum size.
+
+\begin{thm}\label{logsize}
+For $m,n\geq2$, at every level including the unrestricted case, we have
+\[
+ \frac{\log_2(\max(m,n))-1}{5}
+ \leq\delta_q(B,C)\leq d_q(B,C)\leq K'\log(m+n).
+\]
+Together with the trivial lower bound $1$ this gives logarithmic order. In particular a continuous choice of parameters gives no improvement in the order of magnitude, even if the space is allowed to be disconnected.
+\end{thm}
+\begin{proof}
+It remains to show that $n\leq 2^{1+5d}$ for every realizing family of size $d$. Transposition will give the same bound on $m$. First suppose we can choose 2 copies $i,j$ of $C$ which stay distinct in the free product used to test the universal row group. This means any 2 copies in the full case, and copies separated by at least one folding otherwise.
+
+In the 2 copies use the words
+\[
+ g_y=y^{(i)}(-y)^{(j)},\qquad y\in C .
+\]
+Those with $y\ne0$ freely generate a free group of rank $n-1$, also after the chosen folding. Indeed at a change of sign in a reduced word in the $g_y$ the 2 adjacent letters of the same copy merge to a nonzero letter. All the other boundaries already have different copy indices, so we have a reduced word of positive length.
+
+At any parameter and any $r$, conjugate the representation of Section 2 by $D_{i,r}^*$. Put $Z=D_{i,r}^*D_{j,r}=diag_c(Z_c)$. Then
+\[
+ D_{i,r}^*\rho_{r,x}(g_y)D_{i,r}
+ =(\lambda_y\otimes I_d)Z(\lambda_{-y}\otimes I_d)Z^*
+ =diag_c(Z_{c-y}Z_c^*).
+\]
+Here $Z_c=T_{i-r,c}T_{ic}^*T_{jc}T_{j-r,c}^*$. These $4$ factors give the array of Lemma~\ref{law}, with $c$ now serving as row index, by both line commutations of $T$. If $n>2^{1+5d}$ apply that lemma with $I=C$ and $b=4$, identifying $x_y x_0^{-1}$ with $g_y$ and substituting $Z_{c-y}$ for $x_y$. We obtain the same relation at every starting position $c$, at every point and on every summand. It also works after every common translation of $i,j$. By Theorem~\ref{word} this puts a word in $K$ which survives the universal test, a contradiction.
+
+The only exception to the choice of copies is $m=q=2$. In this case use the column group. It has $n$ copies of $\mathbb Z_2$, with generators $s_a$. Choose one representative of each pair for one fixed folding if there is folding, and all the copies otherwise. This gives at least $n/2$ indices. In any representation at a point and any summand there are at most $2^{2d}$ possible diagonal conjugating matrices for these generators. Indeed each of the 2 diagonal blocks is a product of commuting symmetries from one fixed line of $T$, simultaneously diagonalizable as the index varies.
+
+If $n>2^{1+5d}$ some 2 representatives therefore give identical generators in the representation. The same holds for any common translation of the list. Fix a representative $o$. The $s_as_o$, $a\ne o$, freely generate by the reduced word rule, and they stay free in the chosen test. Indeed in a reduced product the cancellations can only remove adjacent $s_o$'s, leaving different indices on the 2 sides. Intersect in this free group the normal closures of all $s_as_b$ for distinct representatives. A nonidentity word in the intersection is trivial in every representation and all its translates, contrary to Theorem~\ref{word} once again.
+\end{proof}
+
+The constants in the logarithmic construction are large. For small orders the direct bound $hmn$ remains useful. At a fixed finite level we also have the elementary bound $m\leq 2q^{2d}$. Indeed keep all copies, or representatives for one folding, of the row group. In any summand fix a starting position $c$ and a step $y\ne0$. At the 2 positions $c,c+y$ the pairs of diagonal blocks of the $D_{i,r}$ take at most $q^{2d}$ values, by simultaneous diagonalization separately in each column. For a fixed representative $o$ the words $t_a=(-y)^{(a)}y^{(o)}$, $a\ne o$, freely generate by the same reduction argument. They fix the position $c$ and a collision at $a,b$ kills $t_at_b^{-1}$ on that block, with $t_o=1$. If $m>2q^{2d}$ there are at least 3 representatives and a collision is unavoidable, even after translation. Intersect the normal closures of these differences in the free group as above. The same bound holds on $n$.
+
+\section{Real matrices and circulant orders}
+
+A real matrix has symmetries as entries. The type II test takes the form
+\[
+ (H_{ia}H_{ja})^2=R_{ij},\qquad (H_{ia}H_{ib})^2=S_{ab},
+\]
+independently of $a,i$, respectively. Indeed $w_{ij}$ is now $z_{ji}$. Each $H_{ia}$ conjugates $R_{ij}$ to its inverse, so $H_{ia}H_{ib}$ commutes with $R_{ij}$. In particular the 2 families $R,S$ commute with one another. Within either family no commutation is assumed.
+
+\begin{prop}
+For a real matrix of type II of order $N>1$, each eigenspace of $R_{ij}(x)$, $i\ne j$, of dimension $b$ satisfies $Nb=0(2)$. The same holds for $S_{ab}(x)$ with distinct indices. In particular odd order requires even matrix size.
+\end{prop}
+\begin{proof}
+Put $U_a=H_{ia}(x)H_{ja}(x)$. All the $U_a$ commute with their common square. On the chosen eigenspace divide them by the same square root of the eigenvalue. We have $N$ symmetries adding to zero, by row orthogonality. Each ordinary trace is congruent to $b$ modulo $2$, proving the result. Transposition gives the column assertion.
+\end{proof}
+
+The same proof rules out an eigenvalue of multiplicity one at odd order even in large even dimension. For type III one can do better. A pair of orthogonal columns of commuting signs requires $2\mid N$, and 3 require $4\mid N$. In fact, for spectral outcomes $s,t\in\{-1,1\}^N$ whose projections have nonzero product we must have $\langle s,t\rangle=0$, by compression. Their products of signs therefore differ by $(-1)^{N/2}$. Summing over the outcomes shows that the products of the entries in any 2 columns differ by the same sign, which has to be positive in the presence of a third column.
+
+There is also a size restriction in the opposite direction. At $d=2$ existence in type II is equivalent to scalar real existence by \cite[Section 5]{nc}, applied at any point and conversely by constant matrices. For type III a useful version preserves the spectral choices on $X$.
+
+\begin{prop}
+Suppose $X$ is connected and each column of a real Hadamard matrix of type III has at most $2$ joint spectral outcomes at every point. There is one scalar real Hadamard matrix whose columns occur as spectral outcomes everywhere on $X$.
+\end{prop}
+\begin{proof}
+The projection for outcome $s$ in column $a$ is $\prod_i(1+s_iH_{ia})/2$. Its rank is constant. At a single point choose a state giving no projection in the finitely many partitions with 2 outcomes weight $1/2$, by avoiding finitely many proper affine hyperplanes. In each column take the outcome of weight $>1/2$. Any 2 chosen projections have nonzero product there, hence the chosen labels are orthogonal. Their individual ranks stay positive everywhere.
+\end{proof}
+
+The conclusion need not give a simultaneous choice of eigenvectors, or even a common eigenvector at one point. The distinction will occur again for small complex orders.
+
+For the circulant problem write $H_{ia}=a_{a-i}$ with indices in $\mathbb Z_N$. For any unitary $z$ put
+\[
+ s(z)=\begin{pmatrix}0&z\\z^*&0\end{pmatrix}.
+\]
+Replacing each entry of a type I matrix $F$ by its reflection $s(F_{ia})$ gives a real matrix of type I. Indeed products of reflections are diagonal in the new index, giving $P(F)\oplus P(\bar F)$ for $P$ and its transpose in the magic indices for $Q$. For scalar $F$ the common square test says that $D(F)_{ia}=F_{ia}\bar F_{0a}\bar F_{i0}F_{00}$ is real. On connected $X$ this dephased sign matrix is then constant. Type III requires that all the ratios on each line be signs, leaving only one common phase.
+
+\begin{thm}
+For real circulants at fixed matrix size we have the following results.
+\begin{enumerate}
+\item In type I every order occurs for even $d$. For $d=1$ the orders are $1,4$.
+\item In type II the orders are $1,4$ for odd $d$, and $1,2,4$ for even $d$.
+\item In type III the orders are $1,4$ for every $d$.
+\end{enumerate}
+These assertions hold over every $M_d(C(X))$.
+\end{thm}
+\begin{proof}
+Put $\epsilon=0$ for even $N$ and $\epsilon=1$ for odd $N$. The phases $z_k=e^{\pi i k(k+\epsilon)/N}$ are periodic of period $N$ and $z_{a-i}\bar z_{a-j}$ is a constant times $e^{2\pi i(j-i)a/N}$. Reflecting gives the size $2$ example of \cite{nc}, with group $\mathbb Z_N$. Direct sums give all even sizes.
+
+For type II at $N>2$ the reduction of \cite[Section 5]{nc} gives a scalar sign circulant of the same order. For type III all entries already occur in a single commuting row, so one can take a joint eigenvector. The scalar circulant theorem \cite{ryser} leaves $1,4$, realized by $(1)$ and $(-1,1,1,1)$. At order $2$ the first row consists of anticommuting symmetries, by orthogonality. They exchange the 2 eigenspaces of one another, forcing even size. The diagonal symmetry and the flip give the converse and satisfy the common square test.
+\end{proof}
+
+What happens in type I at odd matrix size? We first have a necessary condition which uses only one of the Gram equations. If $S=\sum_j a_j$, summing the equations for all shifts gives
+\[
+ S=S^*,\qquad S^2=NI_d .
+\]
+Thus $Tr(S)$ is an integer, being the sum of the traces of symmetries, and is an odd multiple of $\sqrt N$ when $d$ is odd. It follows that $N$ is a square.
+
+For the converse at odd orders we use the 2 digits of an index, as in the perfect sequences of Frank, Zadoff and Heimiller \cite{frank}. The matrices used below with all phases $1$ are the displaced parity operators in odd dimension, up to labeling, cf. Gross \cite{gross}. The order in which we put these operators around the circle matters, since the group of the indices is cyclic of order $k^2$.
+
+\begin{thm}\label{odd}
+Let $k\geq3$ be odd, $w=e^{2\pi i/k}$, and take phases $z_{ij}\in C(X)$ with $z_{ji}=\bar z_{ij}$ and $z_{ii}=1$. The circulant matrix of order $k^2$ with first row
+\[
+ a_{u+kv}e_j=z_{j,u-j}w^{v(u-2j)}e_{u-j},\qquad 0\leq u,v<k
+\]
+is real of type I over $M_k(C(X))$, with the basis indices taken modulo $k$. Each fiber generates $M_k(\mathbb C)$. With $z_{0j}=1$ and the remaining upper triangular phases independent we obtain the full algebra $M_k(C(\mathbb T^{(k-1)(k-2)/2}))$.
+\end{thm}
+\begin{proof}
+Applying an entry twice cancels both phases. Thus the entries are symmetries. To check the Gram equation and the magic condition it suffices to prove, for $s\ne0$ modulo $k^2$,
+\[
+ \sum_t a_t a_{t+s}=0,\qquad
+ \sum_t a_t (a_x a_{x+s})a_{t+s}=0\quad\text{for all }x .
+\]
+Indeed the second equation is the off-diagonal block of the column sum of $P$, multiplied by $k^2$. The row sum is automatic, $Q=P^t$, and transposing the circulant amounts to reversing both index sets.
+
+Write $t=u+kv$, $s=h+kb$. The digits of $t+s$ are $u+h$ modulo $k$ and $v+b+\epsilon$ modulo $k$, where the carry $\epsilon$ depends only on $u,h$. The product $a_t a_{t+s}$ sends $e_j$ to a multiple of $e_{j-h}$. For fixed $u$ the dependence on $v$ is
+\[
+ w^{v(u+h-2j)}w^{v(u-2(u+h-j))}=w^{-vh}.
+\]
+In the second sum the middle product shifts the index by $-h$ as well. The input of $a_t$ is therefore $u-j$, and the dependence on $v$ becomes $w^{vh}$. Both sums vanish when $h\ne0$.
+
+When $h=0$ we have $b\ne0$ and there is no carry. Write $x_0$ for the first digit of $x$. We have
+\[
+ a_t a_{t+s}e_j=w^{b(u-2j)}e_j,\qquad
+ a_t(a_x a_{x+s})a_{t+s}e_j=w^{b(x_0-u)}e_j.
+\]
+Summing over $u$ gives zero in both cases. This proves the type I equations for arbitrary phases.
+
+Finally $a_0 a_k$ is the constant diagonal matrix with entries $w^{-2j}$. Its spectrum is simple by oddness of $k$, so we recover the coordinate projections $p_j$. We have
+\[
+ p_i a_{i+j}p_j=z_{ji}E_{ij}
+\]
+where $i+j$ is reduced modulo $k$ before choosing the entry. This proves generation in each fiber. With $z_{0j}=1$ we first recover all constant matrix units through the index $0$, then all the phases by multiplication.
+\end{proof}
+
+Multiplication of the basis vectors by phases allows us to arrange $z_{0j}=1$ continuously. The normalized choices are unitarily equivalent only when they agree, since a conjugating unitary must commute with $a_0a_k$ and preserve the matrix units through $0$. Thus the torus in the statement describes precisely these choices up to conjugation. At order $9$ there is already a circle, with sole parameter $z_{12}$. The products $a_t a_0$ do not all commute, since they include a diagonal matrix with simple spectrum and a shift up to phases.
+
+\begin{cor}\label{oddorders}
+An odd order admits a real type I circulant at some odd matrix size exactly when it is a square. More generally, if $k$ is odd, both $k^2$ and $4k^2$ occur at every odd size $d\geq k$.
+\end{cor}
+\begin{proof}
+The trace argument gives necessity. For existence in size $k$ use Theorem~\ref{odd}, with the scalar matrix $(1)$ at $k=1$. Tensoring with the scalar circulant of order $4$ works by the Chinese remainder theorem, since $(4,k^2)=1$. Both Gram equations and all 4 magic conditions pass to this tensor product. Add copies of the size $2$ reflection example to increase the size by any even number.
+\end{proof}
+
+We can say more about minimality if we specify how the second digit acts. For $N=l^2$ consider first rows of the form
+\[
+ a_{u+lv}=S_u D_u^v,\qquad D_u^l=1,\quad 0\leq u,v<l ,
+\]
+where $S_u,D_u$ are unitary. This includes the preceding construction with $l=k$. It also includes the reflection of the quadratic phase sequence above, since $z_{u+lv}/z_u$ is a character of $v$, using $v^2=v$ modulo $2$.
+
+\begin{prop}\label{digit}
+For a real circulant with the indicated dependence on the second digit, odd matrix size $d$ requires $d\geq l$ for odd $l$ and $2d\geq l$ for even $l$. Thus the least odd size within this class is $k$ at both orders $k^2,4k^2$ for odd $k$.
+\end{prop}
+\begin{proof}
+The symmetries give $S_uD_uS_u=D_u^*$. At shifts $lb$ the Gram equations give
+\[
+ \sum_{u=0}^{l-1}D_u^b=l\delta_{b0}I_d\qquad(b\in\mathbb Z_l).
+\]
+Thus at each $l$-th root the spectral projections of the $D_u$ sum to the identity, by Fourier inversion. For each $u$ the nonreal eigenvalues come in conjugate pairs with equal multiplicities. At least one real eigenvalue remains, so counting ranks at $1$, or at $1,-1$ for even $l$, proves the bounds.
+
+For $l=2k$ the tensor construction still has the indicated form. Indeed adding $2kv$ adds $2v$ modulo $4$, giving a sign character for the scalar factor. Modulo $k^2$ it adds $2v$ to the second digit, giving a power of the same diagonal unitary. This proves sharpness.
+\end{proof}
+
+The argument leaves open the minimum odd size without the condition on the second digit. In particular it would be interesting to know whether order $16$ is possible at any odd size.
+
+Let us compute the groups of the torus in Theorem~\ref{odd}. We write $[a]$ for the representative of $a$ modulo $k$ between $0$ and $k-1$, and use these representatives in inequalities. The outer and inner groups will both be $\mathbb Z_k$, in the order of the digits $i+kI$. In particular the free product of Section 2 is now $\Lambda=*_{i\in\mathbb Z_k}\mathbb Z_k$.
+
+\begin{thm}\label{oddgroup}
+For the torus of Theorem~\ref{odd} the row groups are distinct subgroups of $\mathbb Z_k\wr_*\mathbb Z_k$. For $P$ use $s=1$ and for $Q$ use $s=-1$. In the notation of Theorem~\ref{word}, for $g=y_1^{(i_1)}\ldots y_l^{(i_l)}$ take $c_l=0$, $c_{j-1}=c_j+y_j$. We have
+\[
+ \begin{split}
+ g\in K\quad&\Longleftrightarrow\quad c_0=0,\qquad
+ \sum_{j=1}^l(e_{s c_{j-1}-i_j}-e_{s c_j-i_j})=0\quad\text{in }\mathbb Z^k,\\
+ \eta_r(g)&=w^{-\sum_{j:i_j<r} y_j}\qquad(g\in K).
+ \end{split}
+\]
+The column groups are obtained by reversal of the indices. In particular all $4$ groups have $c_2=2k-1$.
+\end{thm}
+\begin{proof}
+Use rows $i+kI,j+kJ$ and column $c+kv$. Write $r=[i-j]$, $x=[c-i]$ and $\epsilon_i=1_{c<i}$. In the row quotient $P$ the product of the 2 entries takes $e_{d+r}$ to a multiple of $e_d$, with intermediate index $x-d$. Up to a phase independent of $c,v$ this multiple is
+\[
+ w^{-rv+(I-J)c} F_{i,r,d}(c),\qquad
+ F_{i,r,d}(c)=z_{d+r,x-d}\bar z_{d,x-d}
+ w^{(\epsilon_i-\epsilon_j)(x-2d)+r\epsilon_j}.
+\]
+Indeed the second digits entering the product are $v-I-\epsilon_i,v-J-\epsilon_j$, with respective multipliers $2d-x,x-2d-r$ in the exponent. The different output coordinates $d$ give orthogonal lines.
+
+Thus in the Fourier space of $v$ labeled by $-r$, at each coordinate $d$, the projections on $c$ are the Fourier projections of $I-J$ conjugated by $diag_c(F_{i,r,d}(c))$. They vanish for the other outer differences. This is precisely a representation of the free wreath product, as in Section 2. The proof of Theorem~\ref{word} uses only the representations on these summands and their coproduct, so it applies with the additional index $d$.
+
+A scalar word must have zero displacement. In computing a diagonal entry write $\nu$ for the vector sum in the statement with $s=1$, taking any starting position $c_l$. Changing this position just translates $\nu$. For $d=0$ the phase parameters contribute
+\[
+ \prod_x z_{r,x}^{\nu_x},
+\]
+since $z_{0x}=1$. The scalar must be independent of all the phases. For each $x\ne0$ take $r\ne0,x$. This gives $\nu_x=0$, hence also $\nu_0=0$ by summation. Conversely $\nu=0$ cancels the phase parameters for every $d$.
+
+It remains to compute the carries. Put $\alpha=1_{i<r}$ and $\beta=1_{x+r\geq k}$. Since $j=i-r+k\alpha$, we have $\epsilon_i-\epsilon_j=\beta-\alpha$. In the product of the ratios of the $F$'s the terms $\beta(x-2d)$ cancel by $\nu=0$. The terms $r\epsilon_j$ cancel as well. Indeed
+\[
+ k\epsilon_j=[c-j]-c+j,\qquad [c-j]=[x+r],
+\]
+so the first terms cancel by $\nu=0$, the second by telescoping and the last within each ratio. What remains of $-\alpha(x-2d)$ gives exactly the announced exponent. Translating every copy index by $-r$ translates $\nu$ by $r$. The phase identity of Section 2 follows by adding the indicators of consecutive cyclic intervals, since a full turn contributes $\sum_j y_j=0$ modulo $k$.
+
+For $Q=P^t$ the outer difference $r$ corresponds to $[-r]$ for $P$. The copy $i$ becomes $[i-r]$, and the Fourier label $I-J$ becomes $J-I$. Thus on this summand we use the calculation for $P$ with each step negated. This gives the vector sum for $s=-1$, translated by $r$, because $-c-(i-r)=-c-i+r$. For $r\ne0$ the new indicator is $1_{[i-r]<k-r}=1-1_{i<r}$, giving the same exponent by zero displacement. For $r=0$ both exponents vanish. Reversing the row and column labels together gives the transposed circulant.
+
+To separate the groups take $k$ successive steps equal to $1$, with $i_j=-c_j$. For $P$ both $c_j-i_j=2c_j$ and $c_{j-1}-i_j=2c_j+1$ run through all residues by oddness of $k$. Thus $g\in K_P$ with $\eta_r(g)=w^{-r}$. For $Q$ the sum is $k(e_{-1}-e_0)$, so $g\notin K_Q$. Taking $i_j=c_j$ exchanges the roles. By the independence assertion of Theorem~\ref{word} neither group contains the other.
+
+Finally at length $2$ the steps must be opposite. Zero steps give $k^2$ choices. For a nonzero step the vector condition forces the 2 copy indices to agree, since a difference of distinct basis vectors has no nontrivial translation fixing it. This gives another $k(k-1)$ choices. Division by $k$ proves the formula.
+\end{proof}
+
+The separating words give all $k$-th roots as scalar factors. Retaining only the words acting by the identity would therefore change the answer. The program \texttt{circulant.py} checks the Gram and magic equations up to $k=9$ for sample phases. It also checks the quotient lines and the separating words in both models.
+
+There are 2 further consequences of the calculation. One is that a single choice of phases suffices. For instance, take $z_{ij}=e^{2\pi i\theta_{ij}}$ for $0<i<j$ with $1$ and the $\theta_{ij}$ linearly independent over $\mathbb Q$. In the preceding proof a scalar on any one of the $k$-dimensional summands has $k$-th power $1$ by determinants, since each step is conjugate to a power of a $k$-cycle and $k$ is odd. The carries are already $k$-th roots, so independence gives exactly the same vector condition.
+
+The other consequence concerns the moments. We use $law$ for the distribution of a random variable and take the main character with respect to the Haar state.
+
+\begin{cor}\label{oddmoments}
+For the $4$ groups of Theorem~\ref{oddgroup} the main character has distribution
+\[
+ \left(1-\frac1k\right)\delta_0+\frac1k\,law\left(\left|z_1+\ldots+z_k\right|^2\right),
+\]
+where $z_1,\ldots,z_k$ are independent uniform phases. In particular its moments in positive degree are
+\[
+ c_p=\frac1k\sum_{n_1+\ldots+n_k=p}\left(\frac{p!}{n_1!\ldots n_k!}\right)^2 .
+\]
+This holds also for the single matrices just described.
+\end{cor}
+\begin{proof}
+Use the word formula of Theorem~\ref{word}. Starting at $c_p=0$ put
+\[
+ a_j=s c_{j-1}-i_j,\qquad b_j=s c_j-i_j .
+\]
+The change from the lists $(i_j,y_j)$ to the lists $(a_j,b_j)$ is bijective. Indeed $y_j=s(a_j-b_j)$ recovers the steps, hence the $c_j$ and then the $i_j$. The vector condition says that the 2 lists of residues $a_j,b_j$ have the same multiplicities. This already implies zero displacement by summation. Counting the 2 lists gives the formula, which is also the multinomial expansion of the indicated moment. Compact support gives the distribution.
+\end{proof}
+
+At order $9$ we obtain $1,5,31,213$ in the first $4$ degrees.
+
+We can also read off the structure of the word quotient. Let $L_k=\{a\in\mathbb Z^k:\sum_i a_i=0\}$ and write $\tau_t e_i=e_{i+t}$. For a word $g$ denote the vector in Theorem~\ref{oddgroup} by $\nu(g)$ and its displacement by $l(g)$. Concatenating the paths gives
+\[
+ \nu(gh)=\tau_{s l(h)}\nu(g)+\nu(h),\qquad
+ \sum_i i\nu_i(g)=s l(g)\quad\text{modulo }k .
+\]
+Thus $\nu$ identifies $\Lambda/K$ as a set with $L_k$. Indeed the second formula recovers the displacement, and the first then identifies equal vectors exactly modulo $K$. Every vector occurs since each difference $e_a-e_b$ can be prescribed independently at any step, as in the proof of Corollary~\ref{oddmoments}. The kernel of displacement is the sublattice given by $\sum_i i\nu_i=0$ modulo $k$, with ordinary addition. Since any one copy of $\mathbb Z_k$ splits the displacement map, the word quotient is a semidirect product of this lattice by $\mathbb Z_k$.
+
+For $k=3$ we obtain in this way a rank $2$ lattice of index $3$ in the word quotient. The rotation of order $3$ acts by cycling the $3$ coordinates. A basis of the lattice is given by $e_0-2e_1+e_2$ and $3(e_1-e_0)$, as follows from the congruence above.
+
+We can now restrict all the free phases $z_{ij}$ to roots of unity. This is a restriction on the parameters alone, since the entries of the Hadamard matrix are already symmetries.
+
+\begin{thm}\label{oddlevel}
+For the family of Theorem~\ref{oddgroup} restrict the independent phases to $\mathbb Z_q$, with $q\geq1$, and put $l=\mathrm{lcm}(k,q)$. Then all $4$ quantum groups are finite, with algebras of dimension $kl^{k-1}$. The character law of Corollary~\ref{oddmoments} holds with independent uniform $l$-th roots in place of the uniform phases. The $2$ row groups are still incomparable, even for $q=1$.
+\end{thm}
+\begin{proof}
+Write $\nu$ for the vector of Theorem~\ref{oddgroup} with the appropriate sign $s$. We claim that the new word and phase tests are
+\[
+ g\in K\ \Longleftrightarrow\ \nu=0\pmod l,\qquad
+ \eta_r(g)=w^{s r m(\nu)-\sum_{j:i_j<r}y_j},\qquad
+ m(\nu)=\frac1k\sum_{x=0}^{k-1}x\nu_x .
+\]
+Indeed zero displacement makes $m(\nu)$ integral, and follows in turn from the indicated congruence since $k\mid l$.
+
+First take $P$. The calculation at $d=0$ with one phase varying at a time gives $\nu=0$ modulo $q$, necessary and sufficient for all phase parameters to drop out. For the carries put $b_r=\sum_{x\geq k-r}\nu_x$. The exponent from Theorem~\ref{oddgroup}, before setting the vector equal to zero, is
+\[
+ \sum_{x\geq k-r}(x-2d)\nu_x
+ -\sum_{j:i_j<r} y_j+r\big(m(\nu)-b_r\big).
+\]
+In fact the first term comes from $\beta$, the second from $-\alpha$, and for the last we use $\sum_x[x+r]\nu_x=k(m(\nu)-b_r)$ in the formula for $k\epsilon_j$.
+
+Independence of the output coordinate $d$ requires $2b_r=0$ modulo $k$ for every $r$. Since $k$ is odd, successive differences give $\nu=0$ modulo $k$, including at $0$ by the zero sum. Together the 2 congruences give the one modulo $l$. Conversely the exponent then reduces to the one claimed. Translating $\nu$ by $t$ changes $m(\nu)$ by $-b_t$, a multiple of $k$. Thus changing the starting position or translating the copies has no effect on this extra term modulo $k$, and the scalar identity of Section 2 still holds. For $Q$ the same calculation with negated steps uses the translated vector and outer difference $[-r]$, giving the sign $s=-1$.
+
+The vectors modulo $l$ with coordinate sum zero all occur, by lifting them to integer vectors of sum zero. The concatenation rule identifies equal vectors modulo $l$ exactly with equal cosets of $K$. This gives $l^{k-1}$ basis elements in each outer summand. In the moment calculation the multiplicities must now agree modulo $l$, which is precisely the test given by averaging over the $l$-th roots.
+
+Finally use the word $i_j=-c_j$ of Theorem~\ref{oddgroup}. For $P$ its scalar is $w^{-r}$. For $Q$ its vector is $k(e_{-1}-e_0)$, so for $l>k$ it still fails the test. For $l=k$ it passes, but $m(\nu)=k-1$ makes the scalar $1$. Thus the relation for $P$ fails for $Q$ even in this case. The word $i_j=c_j$ gives the reverse conclusion, with vector $k(e_1-e_0)$ for $P$.
+\end{proof}
+
+For instance at order $9$ the choices $q=1,2$ give dimensions $27,108$ respectively. The moments agree with those of the torus up to degree $l-1$. At degree $l$ the new pairs of lists are precisely the constant lists on different residues, so the moment increases by $k-1$. The program \texttt{circulant.py} checks these assertions at order $9$.
+
+In degree $2$ both row groups have the fixed space of the free wreath product, by the calculation in Theorem~\ref{oddgroup}. In degree $3$ this is still true of their intersection.
+
+\begin{cor}\label{shared}
+For the torus of Theorem~\ref{oddgroup} and for every finite level of Theorem~\ref{oddlevel}, with $k\geq3$ odd, we have
+\[
+ \dim\big(P_3(G_H^P)\cap P_3(G_H^Q)\big)=5k^2-6k+2 .
+\]
+This is the third moment of $\mathbb Z_k\wr_*\mathbb Z_k$. The same formula holds for the columns.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{word} to the direct sum of the 2 models. A word must pass both tests with the same scalars on every summand. We show that for $3$ steps this happens exactly for the words trivial in the free product.
+
+Write $a_j=s c_{j-1}-i_j$, $b_j=s c_j-i_j$ as in Corollary~\ref{oddmoments}, with $c_0=c_3=0$. We first check that the multiplicities of the 2 lists must agree exactly for both signs. The only possible exception is $l=k=3$, when they could agree just modulo $3$. In that case a discrepancy means $a_j=a$, $b_j=b$ for all $j$, with $a\ne b$. The steps are all equal and nonzero, so the $c_j$ run through all residues. For the other sign the lists are $a-2s c_{j-1}$ and $b-2s c_j$, both permutations. Thus the 2 values of $m(\nu)$ in Theorem~\ref{oddlevel} are $a-b$ and $0$, giving different scalars at $r=1$.
+
+If a step is zero, the others are opposite and, unless both are zero, have the same copy index by the degree $2$ calculation. Otherwise $a_j\ne b_j$ at each position. Thus the matching is a $3$-cycle. With cyclic indices, $a_j=b_{j-1}$ gives all copy indices equal. The other matching $a_j=b_{j+1}$ gives
+\[
+ i_j-i_{j+1}=-s y_{j+2}.
+\]
+This cannot hold for both signs since $k$ is odd and the steps are nonzero. Hence with $3$ nonzero steps all copy indices agree, and the word is trivial by zero displacement.
+
+There are $k^3$ choices with all steps zero, $3k^2(k-1)$ with exactly one zero, and $k(k-1)(k-2)$ with none. Dividing their sum by $k$ gives the result. Reversal gives the column assertion.
+\end{proof}
+
+The program \texttt{oddsquares.py} builds the $4$ quotient models directly at order $9$ and checks the moments of Corollary~\ref{oddmoments} and Theorem~\ref{oddlevel} through degree $4$ for the torus and $q=1,2$. In degree $3$ each row group gives dimension $31$ for the torus and $q=2$, and $33$ for $q=1$. The intersection has dimension $29$ in all $3$ cases. At order $25$ the program also finds $c_2=9$.
+
+For complex circulants of prime order $p$ put $X_j=a_j a_0^*$ and $D=a_0$. Under commutation of the $X_j$, the normalized sequences belong spectrally to the finite set of normalized unimodular cyclic solutions of Haagerup \cite{cyclic}. In type II the parameters on $X$ are therefore a partition $(p_z)$ over this set and a unitary $D$, with
+\[
+ a_j=\left(\sum_z z_jp_z\right)D,\qquad
+ \left[D,\sum_{z\in O}p_z\right]=0
+\]
+for each orbit $O$ under multiplication by characters. Indeed the normalized quotient projections of 2 sequences coincide precisely when their consecutive ratios differ by a constant phase. Thus equality after the common right multiplication by $D$ requires commutation with just the orbit projections. In type III $D$ commutes with the individual $p_z$. These descriptions allow arbitrary continuous unitary automorphisms of the corresponding orbit or individual bundles. Commutation of the normalized entries is automatic at $p=2,3$, and in type II at every prime for central multiplicative commutators \cite{nc}.
+
+\section{Small orders and spectral bundles}
+
+At order $2$ the form $\left(\begin{smallmatrix}1&V\\U&-UV\end{smallmatrix}\right)A_0$, with $U,V$ commuting unitaries and $A_0$ arbitrary unitary, gives all type I matrices, and the projections agree. At order $3$ there is already a restriction on the multiplicities in the normal form of \cite[Section 1]{nc}. In that form
+\[
+ H_{ia}=U_i W^{ia} V_a A_0,\qquad U_i V_a=(BW^*)^{ia}V_a U_i,\qquad U_0=V_0=1 .
+\]
+Here $W,B$ commute with one another and with $U_i,V_a$, and have spectra in $\{w,\bar w\}$ with $w=e^{2\pi i/3}$. They need not commute with the corner $A_0$.
+
+\begin{prop}
+At order $3$ the rank of the part where $W\ne B$ is a multiple of $3$ in type I, and of $6$ in type II. Both lower bounds for positive rank are attained on a point.
+\end{prop}
+\begin{proof}
+On each of the 2 off-diagonal joint eigenspaces the relation for $U_1,V_1$ is commutation up to a primitive cube root. Determinants give the first assertion. In type II the corner interchanges $W,B$ by conjugation \cite[Section 4]{nc}, so the 2 bundles are isomorphic. For equality take $W=w,B=\bar w$ and a shift and diagonal pair $U,V$ of size $3$ with $UV=wVU$. Set $U_i=U^i,V_a=V^a$ and $A_0=1$. For type II add the block with $W,B$ exchanged and $V$ inverted, taking the block exchange as $A_0$.
+\end{proof}
+
+For dephased matrices of type II or III the coefficients commute through order $5$. At order $7$ they still commute at level $7^a$, $a\geq1$, by \cite[Section 6]{nc}. Let $\mathcal F_p$ be the set of matrices obtained from $F_p$ by permuting rows and columns fixing $0$. The finite spectral description in that paper has a topological consequence.
+
+\begin{thm}\label{bundles}
+Let $H$ be dephased of type II or III, of order $5$, or of order $7$ at level $7^a$, $a\geq1$. Up to simultaneous conjugation by a continuous unitary its data are exactly the isomorphism classes of labeled Hermitian vector bundles $(E_D)_{D\in\mathcal F_p}$ with
+\[
+ \bigoplus_D E_D\simeq X\times\mathbb C^d .
+\]
+On connected $X$ every fiber has both Hopf images of the family. There is a continuous simultaneous diagonalization with constant diagonal arrays exactly when every $E_D$ is trivial.
+\end{thm}
+\begin{proof}
+The spectral formula of \cite{nc} gives
+\[
+ H=\sum_D Dp_D,\qquad
+ p_D=\prod_{i,a}\left(\frac1p\sum_{k=0}^{p-1}(\bar D_{ia}H_{ia})^k\right).
+\]
+The ranges are continuous orthogonal bundles. Conversely choose a unitary trivialization of their sum and use the same formula for $H$. Bundle isomorphisms can be made unitary by polar decomposition. Their sum is precisely the required conjugating unitary, by uniqueness of the spectral projections.
+
+The active labels are constant on connected $X$, by constancy of rank. The row group is generated by the cyclic translation groups relabeled by the active row permutations, since at a point the model splits as their direct sum with multiplicities. The column rule uses the column permutations. Finally a diagonalization gives a frame on each bundle, and orthonormal frames together give a diagonalization.
+\end{proof}
+
+There are $144$ labels at order $5$ and $86400$ at order $7$, since the $2$ permutations are determined up to a common rescaling with inverse factors. At order $5$ the row group is cyclic if there is just one relabeled subgroup, and $A_5$ otherwise. Indeed a group containing 2 different Sylow $5$-subgroups has at least $6$ of them, so has order at least $30$, and $A_5$ has no subgroup of index $2$.
+
+For a concrete example let $X$ be the projective line $P(\mathbb C^2)$ and $p(L)$ the projection onto $L$. Choose distinct labels $D,D'$ at order $5$. Then
+\[
+ H(L)=Dp(L)+D'(1-p(L))
+\]
+is conjugate at every point to the constant array $D\oplus D'$. A continuous conjugation would give a unit vector on every line, hence a section of the Hopf fibration. This is impossible since it would identify $S^3$ with $S^2\times S^1$, which have different fundamental groups. Even equality of the labeled joint spectra with multiplicities does not detect this obstruction.
+
+For comparison, take $F_4^U$ with
+\[
+ U(z)=\begin{pmatrix}0&z\\1&0\end{pmatrix},\qquad z\in\mathbb T .
+\]
+Here $U^2=zI$, and a continuous eigenvalue would be a continuous square root of $z$, impossible by winding number. This time one cannot label the eigenvalues globally. The eigenlines can be followed on the double cover. Both phenomena disappear if we pass directly to the scalar spectrum of the commutative coefficient algebra.
+
+In type III at level $q$, the spectral partitions of each line are indexed by $\mathbb Z_q^N$. Compressing orthogonality between 2 labels with nonzero product gives a vanishing sum of $N$ roots, hence the restriction of Lam and Leung \cite{ll} to the semigroup generated by the prime divisors of $q$. On connected $X$ all ranks of the line projections are constant. The relative positions of projections from different lines may still vary.
+
+\section{Scalar families inside matrix families}
+
+Suppose first that all the entries commute and let $Y$ be the joint spectrum of $A_H=C^*(1,H_{ia}\mid i,a)$. At $x$ use the joint eigenvalue arrays $D$ with their multiplicities $m_x(D)$. There are at most $d$ distinct ones.
+
+\begin{prop}\label{spectralaverage}
+The measure $\nu_x=d^{-1}\sum_D m_x(D)\delta_D$ on $Y$ depends weakly continuously on $x$. For both row and column models we have
+\[
+ T_k(x)=\int_Y T_k(D)\,d\nu_x(D),\qquad
+ G_H=\langle G_D:D\in Y\rangle
+\]
+with the transpose understood in the column formula. For a law $\mu$ on $X$ the state on the coefficient algebra is integration against $\int_X\nu_x\,d\mu(x)$.
+\end{prop}
+\begin{proof}
+For $f\in C(Y)$ the integral is $tr_d(f(H)(x))$, which is continuous. Diagonalizing at one point proves the tensor formula. The union of the supports is dense since the evaluations together are faithful. Intersecting the fixed spaces, or using the defining quotient of the Hopf image, gives the group assertion.
+\end{proof}
+
+In particular the scalar torus computations of \cite{families} apply to the whole joint spectrum even when eigenvalues permute around a loop. For Fourier parameters with first row and column $1$ and inner group $\mathbb Z_2$, commutation on lines forces all the parameters to commute. For the full scalar torus the rotation subgroup of the word quotient is $\mathbb Z^{m-1}$, inverted by $s_0$ in the word quotient. Indeed a word in the involutions $s_i$ has to be even, and if $b_i$ counts occurrences of $i$ in odd places minus those in even places the exponents are $b_i-b_{i+r}$. Their vanishing for all $r$ forces $b=0$ since $\sum b_i=0$. At full level $q$ we get instead
+\[
+ \{b\in\mathbb Z_q^m:\textstyle\sum_i b_i=0\}/\{\text{constant vectors of sum }0\}
+\]
+by reduction modulo $q$, as in \cite{nc}. This explains the loss caused by imposing this dephasing on the parameter array.
+
+Without commutation of the whole algebra, the example $H(U,V)$ of the Introduction still has a scalar spectral answer. The entries generate $C^*(1,U,V)$ and the blocks of their row projections generate $C^*(1,UV,VU)$, as one sees from the opposite row quotients. Put
+\[
+ E=\bigcup_{x\in X}\big(Spec((UV^2U)(x))\cup Spec((UV^2U)(x)^*)\big),
+ \qquad D=\overline{\langle EE\rangle}\subset\mathbb T ,
+\]
+where the second spectrum denotes that of the adjoint. The same set is obtained for the transpose in product coordinates, since $U^2V^2$ and $V^2U^2$ are conjugate.
+
+\begin{prop}\label{pair}
+If $E$ is infinite or contains a point of infinite order then the group is $\mathbb Z_2\wr_*\mathbb Z_2$. Otherwise, with $l=|D|$ and $t=s_0s_1$ in the word group, the defining extra relation is
+\[
+ t^l=e_0+\eta e_1,\qquad \eta=\lambda^l\quad(\lambda\in E),
+\]
+and the dimension is $4l$. On connected $X$ either every fiber gives the same finite group or the family gives the full free wreath product.
+\end{prop}
+\begin{proof}
+On $e_0$ both involutions are the flip. On $e_1$ they have upper right blocks $UV,U^*V^*$ and lower left blocks their adjoints. Hence $t$ has first diagonal block $UV^2U$ and second block unitarily conjugate to its inverse. An odd word moves the coordinate. For $t^j$ the test of Theorem~\ref{word} is that $\lambda^j$ be the same sign on all of $E$, since the shift inverts $t$. This says exactly that $D^j=1$. The basis assertion gives the dimension. In the finite case the multiplicities of each possible eigenvalue are constant on connected $X$.
+\end{proof}
+
+For example, take $U=diag(1,z)$ and $V$ the flip on the circle. The group of this family is full, and at every root of unity the group of the fiber is finite. On the other hand $V=U^*$ gives the Klein group for every $U$. These calculations concern the group generated by the projections, independently of the size of the algebra generated by the entries.
+
+We record also the version with mutually unbiased bases. Let $F$ be a scalar Hadamard matrix of order $m$, and let $A_i(x),B_j(x)$ be continuous unitary matrices of size $n$ such that $M_{ij}=\sqrt n A_i^*B_j$ has phase entries. Suppose an orthogonal decomposition into subbundles contains each $B_j e_b$ in one summand, with locally constant label $\rho_j(b)$. For an array of unitary matrices $T$ commuting along lines, use the formula of McNulty and Weigert \cite{mw} with the operator parameters of \cite{nc}
+\[
+ L_{ia,jb}=F_{ij}(M_{ij})_{ab}T_{i,\rho_j(b)} .
+\]
+These labels can be chosen separately on open and closed pieces.
+
+\begin{prop}
+This is a type III family. Its row group preserves the displayed partition by $i$ exactly when at each point the bases $B_j$ agree up to phases and permutations. On connected $X$ the permutations can then be chosen constant.
+\end{prop}
+\begin{proof}
+Summing within a summand with projection $p_s$ gives $n(A_i^*p_sA_k)_{ac}$, independent of $j$, so summing against the outer rows of $F$ kills distinct outer indices. For equal outer indices the parameters cancel. Reversing adjoints gives the other row equation, and both column equations follow by finite dimensionality. The line commutations are immediate. For block invariance the sum $\sum_c P_{ia,kc}$ must be independent of $a$. Its $(jb,j'b')$ block depends on $a$ through
+\[
+ (M_{ij})_{ab}\overline{(M_{ij'})_{ab'}}(B_j^*B_{j'})_{bb'} .
+\]
+Thus any 2 of the indicated basis vectors must be orthogonal or proportional. This is also sufficient, by the same sum test at each point and Proposition~\ref{intersection}. The absolute values of the transition matrices are then continuous permutation matrices, proving constancy.
+\end{proof}
+
+\section{Linear conjugates of the Pauli--Weyl group}
+
+Let $V=\mathbb F_2^r$, $r\geq2$, and write $\tau_v(x)=x+v$. For $v\ne0$ and $0\ne f\in V^*$ with $f(v)=0$ consider the magic unitary
+\[
+ u_{xy}=p_{f(x)}\delta_{y,x}+(1-p_{f(x)})\delta_{y,x+v}
+\]
+with $p_0,p_1$ arbitrary projections. We denote the corresponding quantum subgroup by $K(v,f)$. Indeed the involutions $2p_j-1$ can be taken as the 2 generators of $\mathbb Z_2*\mathbb Z_2$ with their group coproduct. On each pair we obtain the usual action of the dual of $\mathbb Z_2$. In particular $K(v,f)$ contains the transvection $x\to x+f(x)v$.
+
+We recall the tangent test of \cite{universal}. For an involution $g$ on the points write $P_g=(\delta_{y,g(x)})_{x,y}$. For a real function $a$ constant on its pairs, with diagonal matrix $A$, put in degree $k$
+\[
+ D_{g,a}=\sum_{j=1}^k 1^{\otimes(j-1)}\otimes A(1-P_g)\otimes P_g^{\otimes(k-j)} .
+\]
+When testing a fixed tensor on $K(v,f)$ we can take $p_b$ to be the projection onto $(\cos(t a_b),\sin(t a_b))$. Differentiating the $(1,2)$ entry at zero gives $D_{\tau_v,a}\xi=0$ for $a(x)=a_{f(x)}$. Earlier factors in the product give the identity, and later ones give $P_{\tau_v}$. A key point is that this equation is linear in $a$.
+
+\begin{lem}\label{parity}
+Let $g$ be a product of disjoint transpositions and $L$ one of its pairs. If $D_{g,1_L}\xi=0$ then $\xi$ is invariant under the single transposition of $L$, acting simultaneously on all tensor legs.
+\end{lem}
+\begin{proof}
+Use on each pair $\{a,b\}$ the vectors $e_a+e_b,e_a-e_b$, and keep the other fixed basis vectors. On a basis tensor let $\epsilon_j=\pm1$ be the eigenvalue of $P_g$ on leg $j$. Denote by $J$ the positions carrying the difference vector of $L$. The eigenvalue of our operator is
+\[
+ 2\sum_{j\in J}\prod_{l>j}\epsilon_l .
+\]
+If it vanishes then $|J|$ is even. The transposition of $L$ acts on this tensor by $(-1)^{|J|}$. Both operators are diagonal in the given basis, proving the result.
+\end{proof}
+
+We apply this lemma before using any classical permutations other than the linear ones. This order of the argument allows us to recover odd permutations.
+
+\begin{thm}\label{allpairs}
+For $N=2^r$, $r\geq2$, we have
+\[
+ \left\langle K(v,f):v\ne0,\ f\ne0,\ f(v)=0\right\rangle=S_N^+ .
+\]
+The $r$ pairs $(e_i,e_{i+1}^*)$, with cyclic indices, suffice. Fewer than $r$ such subgroups cannot suffice.
+\end{thm}
+\begin{proof}
+Let $\xi$ be a common fixed tensor in any degree. Fix $v$ and vary $f$. Besides the constant weight we obtain all the functions $(-1)^{f(x)}$ on $V/\langle v\rangle$. These are all the characters of this quotient. Fourier inversion therefore gives the tangent equation with weight $1_L$ on any one pair $L=\{a,a+v\}$. By Lemma~\ref{parity} the tensor is invariant under the transposition of this pair. Varying $v$ gives all transpositions, hence $\xi$ is $S_N$-invariant.
+
+We now use the transposition criterion of \cite[Theorem 12.1]{universal}. An $S_N$-invariant tensor killed by $D_{g,a}$ with different weights on 2 transpositions of $g$ is $S_N^+$-invariant. This applies to any one of the weights just obtained, since there are $N/2\geq2$ pairs. Recall that the criterion obtains the 3 Klein operators on 4 points by relabeling and taking anticommutators. Their common kernel is the fixed space for $S_4^+$ on those points, and the generation theorem of Brannan, Chirvasitu and Freslon \cite{bcf} gives the assertion for $N>4$. Tannaka--Krein duality of Woronowicz \cite{tannaka} now proves the equality.
+
+For the cyclic list the classical transvections are the elementary matrices $I+E_{i,i+1}$. The commutator of $I+E_{ij}$ and $I+E_{jk}$ for distinct indices gives $I+E_{ik}$. Following paths on the cycle gives all elementary additions, which generate $GL(V)$ by elimination over $\mathbb F_2$. Conjugation takes the pair $(v,f)$ to $(gv,fg^{-1})$. All the indicated pairs form one orbit, by choosing a basis of $\ker f$ starting at $v$ and completing it. This proves sufficiency. With fewer than $r$ directions, every transformation preserves each coset of their proper linear span, even at the level of the magic unitary. This precludes transitivity.
+\end{proof}
+
+Let us return to order $4^m$. Take a nondegenerate alternating form $B$ on $V=\mathbb F_2^{2m}$. The Pauli--Weyl group $G_B$ is the Hopf image of the flat model on $M_{2^m}(\mathbb C)$ given by the lines through $W_x g W_y$, with $g\in U_{2^m}$ and $W_xW_y=(-1)^{B(x,y)}W_yW_x$ for the Pauli basis. By \cite[Section 8]{nc} this group is generated by the directional models with $f=B(v,-)$, and is the largest group fixing the tensor
+\[
+ C_B(x,y,z)=(-1)^{B(x+y,x+z)} .
+\]
+In particular it contains $K(v,B(v,-))$ for each nonzero $v$. Its moments are the integrals of $|Tr(g)|^{2k}$ on $U_{2^m}$, giving $1,2,6$ in the first 3 degrees for $m\geq2$.
+
+\begin{cor}\label{twoforms}
+For $m\geq2$ and any $2$ distinct nondegenerate alternating forms $B,B'$ on $\mathbb F_2^{2m}$ we have
+\[
+ \langle G_B,G_{B'}\rangle=S_{4^m}^+ .
+\]
+In particular the direct sum over all linear changes of coordinates in \cite[Section 8]{nc} is wild for both rows and columns. Its moments in every degree $k$ are $\frac1{k+1}\binom{2k}{k}$.
+\end{cor}
+\begin{proof}
+The first group contains the symplectic transvections in all directions. They act transitively on ordered independent orthogonal pairs for $B$. Here are details of this elementary fact. Any nonzero $x$ can be sent to any nonzero $y$. For $B(x,y)=1$ use the direction $x+y$, and for distinct orthogonal vectors go by a vector paired to $1$ with both. Such a vector exists by independence of the 2 linear forms.
+
+After fixing the first vector $v$, apply the same argument on $v^\perp/\langle v\rangle$. All the transvections there lift using directions in $v^\perp$. The only remaining change on the second vector $a$ is from $a$ to $a+v$. Choose $b\in v^\perp$ with $B(a,b)=1$. Successive transvections in $b,b+v$ perform this change and fix $v$.
+
+Now choose $v$ with $B'(v,-)\ne B(v,-)$ and write $B'(v,-)=B(a,-)$. Then $a,v$ are independent and orthogonal for $B$. Hence conjugation of this one subgroup of $G_{B'}$ supplies all $K(v,B(a,-))$ with $a,v$ independent and orthogonal. The dependent cases are already present in $G_B$. Apply Theorem~\ref{allpairs}. All nondegenerate alternating forms are equivalent by successive choices of symplectic pairs, and there is more than one such form in dimension at least $4$. The moment assertion follows from \cite{integration}.
+\end{proof}
+
+The program \texttt{directions.py} computes the dimensions of the common fixed spaces of the $K(v,f)$ in the group basis of $\mathbb Z_2*\mathbb Z_2$, by exact elimination on the classical orbits. The cyclic directions give the Catalan numbers through degree 5 at $N=4$ and degree 4 at $N=8$. In both cases the first $r-1$ directions give $c_1=2$. At $N=16$ the directions $(v,B(v,-))$ give $c_3=6$, and adding a second form gives $5$.
+
+We can make the same groups appear over a connected scalar parameter space, without changing the Walsh matrix at the common point.
+
+\begin{thm}\label{circles}
+For $r\geq2$ the union of the $r$ scalar circles
+\[
+ H^{i}_{xy}(q)=(-1)^{x\cdot y}q^{x_{i+1}y_i},\qquad i\in\mathbb Z_r,\quad q\in\mathbb T ,
+\]
+is wild in both directions. Each individual circle has a proper group in both directions. The same joint conclusion holds for one infinite order phase per circle, or for arbitrarily short arcs of positive length through $1$.
+\end{thm}
+\begin{proof}
+For the general pair $(v,f)$ in the Introduction take a basis with first vector $t$ satisfying $f(t)=1$, second vector $v$, and remaining vectors in $\ker f$. Use the dual basis for columns. The product in the first 2 coordinates is $F_4^q$, the remaining coordinates give a Walsh factor. At infinite order Proposition~\ref{pair} gives the full plane group. Its summand with no outer translation gives the 2 arbitrary projections defining $K(v,f)$. The Walsh factor can be restricted to the trivial translation by taking its constant Fourier line. Thus the group contains $K(v,f)$. The partition into $v$-pairs is preserved throughout by the product formula.
+
+For the specified circles the transposed pairs are $(e_{i+1},e_i^*)$, the reverse cycle. Theorem~\ref{allpairs} applies in both directions. Each arc contains a point of infinite order.
+\end{proof}
+
+The parameter space can equally well be an interval, by traversing the arcs out and back one after another. In particular every neighborhood of the scalar Walsh point contains a connected wild family all of whose individual groups are proper. This does not contradict Theorem~\ref{generic}, where the factors and their block labeling are fixed.
+
+\section{Real families at powers of 2}
+
+For real entries the preceding scalar circles are unavailable. We first give an order $8$ calculation. Put $B=\mathbb F_2^2$, $C=\mathbb F_2$ in the Fourier product and list the rows of $B$ as $00,01,10,11$. Let
+\[
+ T=\begin{pmatrix} A&1\\1&1\\1&D\\1&1\end{pmatrix},
+ \qquad A=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ D=\begin{pmatrix}\cos t&\sin t\\ \sin t&-\cos t\end{pmatrix}.
+\]
+Thus $A,D$ are symmetries and $AD$ has eigenvalues $e^{\pm it}$. Each line of $T$ has at most one nonscalar entry. Denote the 2 coordinates of $i\in B$ by $f,h$, and the inner row bit by $a$.
+
+\begin{prop}\label{eight}
+For $t/\pi$ irrational the order $8$ product is real of type III. Its row group contains $K(v,f)$ where $v$ changes the bit $a$. In fact it realizes the entire folded row group of Theorem~\ref{fold}. Its column group is the translation group of $\mathbb F_2^3$.
+\end{prop}
+\begin{proof}
+For $r=01$ the 2 folded classes are specified by $f$. In the word representation their generators act by
+\[
+ \begin{pmatrix}0&A\\A&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&D\\D&0\end{pmatrix}.
+\]
+Their product has infinite order and no nonzero power scalar. Odd words interchange the 2 positions. Thus modulo the folding nothing nontrivial is scalar. For $r=11$ the same 2 pairs of weights occur, since the 2 active rows still belong to separate classes. For $r=10$ the active rows belong to one class, and the matrices are
+\[
+ \begin{pmatrix}0&AD\\DA&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&I\\I&0\end{pmatrix}.
+\]
+Again the product has no nonzero scalar power. Theorem~\ref{word} gives exactly the intersection of the folding kernels with trivial phases.
+
+Restrict to the summand $e_0$ and take the quotient by the single folding for $01$. This is a Hopf quotient since the coproduct there is the group coproduct. It gives the free product of the 2 involutions acting on the inner pairs according to $f$, precisely $K(v,f)$. For the transpose the outer group has order $2$, and its only folding identifies the copies. All translations occur by the block formula, since the remaining inner translations are conjugate to the regular representation on each summand.
+\end{proof}
+
+For rank questions over $C(X)$ we refer to Nagisa, Osaka and Phillips \cite{nop} and to Thiel \cite{thiel}. We recall the generation criterion in the case of unitaries.
+
+\begin{lem}\label{generate}
+A finite family of unitaries $U_j\in M_d(C(X))$ generates this algebra unitally if and only if the $U_j(x)$ generate $M_d(\mathbb C)$ at every point and, for $x\ne y$, no unitary $V$ satisfies $VU_j(x)V^*=U_j(y)$ for all $j$.
+\end{lem}
+\begin{proof}
+Necessity follows by evaluation, using scalar functions to separate points. For sufficiency let $A_0$ be the algebra generated by the $U_j$. Average the identity map and the conjugations by the $U_j$ with equal weights. On traceless matrices in each fiber this is a strict contraction in Hilbert--Schmidt norm. Indeed equality in the triangle inequality for a unit vector forces it to commute with all $U_j$, hence to be scalar. Compactness makes the contraction uniform. Iteration shows $tr_d(a)1\in A_0$ for every $a\in A_0$.
+
+These functions separate points. Otherwise equality of traces of all words at $x,y$ would give equality of the kernels of the evaluations by applying the trace to $a^*a$. The resulting isomorphism of matrix algebras is inner, contrary to the assumption. Stone--Weierstrass gives $C(X)1\subset A_0$. Approximate a given field locally by elements agreeing with it at the center of each neighborhood, and combine them by a partition of unity.
+\end{proof}
+
+To put the preceding $8$ points in a larger Walsh matrix, choose 3 different coordinates in $V$. Write them as $f(x),h(x),a(x)$, and let $v$ be the coordinate vector of $a$. The other bits give an ordinary Walsh factor.
+
+\begin{thm}\label{realwild}
+For $N=2^r$, $r\geq3$, take $r$ matrices
+\[
+ L^i_{xy}=(-1)^{x\cdot y}T_{(x_{i+1},x_{i+2}),y_i}\qquad(i\in\mathbb Z_r)
+\]
+and their transposes, using $T$ above on each component of the disjoint union $X$ of $2r$ copies of $[\pi/4,\pi/3]$. Together they give a real type III matrix $H$ with
+\[
+ A_H=M_2(C(X)),\qquad G_H=G_{H^t}=S_N^+ .
+\]
+The same group assertions hold on taking just one irrational multiple of $\pi$ in each interval.
+\end{thm}
+\begin{proof}
+The constant Fourier line of the remaining bits gives the order $8$ model acting trivially on these bits. Thus Proposition~\ref{eight} gives the cyclic list of Theorem~\ref{allpairs} for rows, and the transposed components do the same for columns.
+
+At every parameter $A,D$ generate $M_2(\mathbb C)$ and $tr_2(AD)=\cos t$ separates the parameters of one interval. The set of rows having a nonscalar entry for $L^i$ is exactly the hyperplane $x_{i+2}=0$, and every column has a nonscalar entry. Transposition exchanges these properties. Thus no unitary conjugates all entries at a point of one component to the corresponding entries on another, and Lemma~\ref{generate} applies.
+\end{proof}
+
+At $r=3$ the program \texttt{realwild.py} checks the type III conditions at $t=1$ and finds numerically $c_2=2,c_3=5$ for the joint quotient models. For $L^0$ alone it finds $c_2=5$ for rows and $c_2=8$ for columns.
+
+For one matrix, taking a direct sum over the $2r$ chosen points gives size $4r$. We can do better when allowed a common parameter varying on an interval.
+
+\begin{cor}
+At order $2^r$, $r\geq3$, a real matrix of type III over $M_{2r+1}(C([0,1]))$ can have both groups equal to $S_{2^r}^+$.
+\end{cor}
+\begin{proof}
+At $t=0$ each of the $2r$ branches is diagonal with first scalar component the same Walsh matrix $W$, and second component some sign matrix $F_j$. Start with $W\oplus F_1\oplus\ldots\oplus F_{2r}$. On consecutive subintervals vary just the summands $W,F_j$ as the corresponding $2$ by $2$ branch, going from zero to an irrational multiple of $\pi$ and back. The endpoints agree. The group contains each active summand group, proving the result.
+\end{proof}
+
+The lower bound $d>1$ is necessary at order $8$ for real families. Indeed after scalar dephasing the $7$ positive triples in the lower square meet pairwise in one point. They form the Fano plane, so every scalar fiber is equivalent to Walsh. To see the uniqueness, the triples through one point partition the other $6$ points into pairs. Each of the remaining triples chooses one point per pair, and after fixing one such triple the others differ from it in exactly $2$ choices. This determines all $4$ triples. Thus even allowing arbitrary relabelings gives only classical groups.
+
+At the same order the disconnectedness in Theorem~\ref{realwild} is essential at size $2$. We use the word plane for an affine plane of $4$ points in $\mathbb F_2^3$.
+
+\begin{thm}\label{obstruction}
+Let $X$ be connected. For a real matrix of order $8$ of type III over $M_2(C(X))$, at least one of the row and column actions is classical or preserves a nontrivial partition. In particular both actions cannot be wild.
+\end{thm}
+\begin{proof}
+Each entry is a fixed sign or a traceless symmetry, by constancy of rank. We put nonscalar entries in the same class if they agree up to a constant sign on $X$. Since commuting traceless symmetries of size $2$ agree up to sign and the sign is constant by connectedness, each line meets at most one class. For representatives $A_l$ the corresponding row sets $R_l$ are therefore disjoint, and so are the column sets $C_l$.
+
+Replace each $A_l$ by a freely chosen scalar sign. We still have a Hadamard matrix. Indeed a row inner product involving just one class has the form $aI+bA_l=0$, so $a=b=0$. For rows of different classes it has the form $aI+bA_l+cA_j=0$, since their active columns are disjoint. The trace gives $a=0$. Some point has $A_l\ne\pm A_j$, since otherwise the relative sign would be constant. Thus $b=c=0$. The case of scalar rows is immediate.
+
+If there is at most one class, diagonalization at each point gives just scalar order $8$ matrices. Their groups are classical and generate a classical group, which proves the assertion in this case.
+
+Suppose there are at least 2 classes. By taking all signs positive and using the order $8$ classification just recalled, we can assume the resulting scalar matrix is $W_{xy}=(-1)^{x\cdot y}$. The allowed fixed row and column signs and permutations preserve the question. For $x\in R_l$ let $M_x\subset C_l$ be the columns of class $l$ in that row. Comparing the row with any row outside $R_l$, before and after the sign change, gives
+\[
+ \sum_{y\in M_x}(-1)^{(x+x')\cdot y}=0\quad(x'\notin R_l),\qquad
+ supp(\widehat{1_{M_x}})\subset x+R_l .
+\]
+There is the transposed rule for the active rows in any column. In particular every active line contains an even number of active cells and all $R_l,C_l$ have size at least $2$.
+
+We claim that one of the $R_l,C_l$ is a plane. If some $R_l$ has size at most $3$, every active column in it uses a pair of rows. The Fourier support of the indicator of a pair is the plane perpendicular to its difference. Thus $C_l$ contains a plane through each of its points. If these planes agree we are done. Otherwise their union has at least $6$ points. Another class then has exactly $2$ columns. In that class every active row uses both columns, so its row set has indicator with Fourier support contained in the zero frequency and the difference of those columns, by the transposed rule. Thus the indicator is a nonconstant affine function of one sign character, and the row set is a plane. The same proof applies with rows and columns exchanged.
+
+In the remaining case there are 2 classes with all sizes $4$. If an active row uses just a pair, the support rule makes its row set a plane. Otherwise every row uses its entire set $C_l$. The Fourier support of $1_{C_l}$ has size at most $4$. A set of $4$ points which is not a plane is affinely equivalent to $\{0,e_1,e_2,e_3\}$, whose indicator has $5$ nonzero Fourier coefficients, by counting weights. Thus $C_l$ is a plane.
+
+Suppose for instance that $R_l$ is a plane, parallel to a subspace $E$. Each active column is supported, as regards its nonscalar entries, on one of the 2 cosets of $E$. For every active row $x$ the support rule gives $supp(\widehat{1_{M_x}})\subset E$, since all the $R_j$ lie in cosets of $E$. Hence the row quotient at $x,x'$ is supported in Fourier coordinates on $x+x'+E$. For each fixed $x$, summing the projections over $x'$ in its coset gives the projection onto the Fourier space of $E$ tensored with $\mathbb C^2$, by orthogonality and dimension. For $x'$ in the other coset it gives the complementary projection. This is precisely invariance of the coset partition, valid also in the Hopf image. A plane $C_l$ gives the transposed conclusion.
+\end{proof}
+
+The number $2r$ of components in Theorem~\ref{realwild} can be reduced to $2$ by changing the labeling. We identify $V$ additively with $\mathbb F_N$, write $T_V$ for its translations and put
+\[
+ \sigma(0)=0,\qquad \sigma(x)=x^{-1}\quad(x\ne0).
+\]
+For a matrix $H$ we put $H^\sigma_{xy}=H_{\sigma(x),\sigma(y)}$.
+
+\begin{lem}\label{carlitzlemma}
+For $N=2^r$, $r\geq3$, the groups $T_V,\sigma T_V\sigma$ generate $A_N$.
+\end{lem}
+\begin{proof}
+Recall the permutation theorem of Carlitz \cite{carlitz}, see also Zieve \cite{zieve}. The translations, the nonzero dilations and $\sigma$ generate $S_N$. Indeed for $a\ne0$ the product
+\[
+ \tau_a\sigma\tau_{1/a}\sigma\tau_a
+\]
+agrees with $x\to a^2\sigma(x)$ except that the values at $0,a$ are exchanged. This gives a transposition, and we can move it to any pair by affine maps of the field.
+
+Our group is normalized by $\sigma$, which exchanges its generators as groups, and by the dilations, since $\sigma$ inverts the dilations. Thus it is normal in $S_N$. It is nontrivial and contained in $A_N$, by the parity of the translations. Simplicity of $A_N$ gives the result.
+\end{proof}
+
+We use the lemma with a single direction. Indeed $GL(V)\subset A_N$ by the parity of the elementary additions. Thus a quantum group containing $A_N$ and one $K(v,f)$ contains all the $K(v,f)$, by the orbit argument of Theorem~\ref{allpairs}. If our group contains $A_N$ and $\pi K(v,f)\pi^{-1}$, conjugating the whole group by $\pi^{-1}$ reduces to the preceding case, since $\pi^{-1}A_N\pi=A_N$.
+
+\begin{thm}\label{twofibers}
+At $N=2^r$, $r\geq3$, let $L=L^0$ be as in Theorem~\ref{realwild}. The $2$ real matrices of type III
+\[
+ L,\qquad (L^t)^\sigma
+\]
+on $2$ copies of $[\pi/4,\pi/3]$ generate the full coefficient algebra over their disjoint union. Both joint groups are $S_N^+$. One point with $t/\pi$ irrational on each component suffices, giving by direct sum a single example of size $4$.
+\end{thm}
+\begin{proof}
+Both groups of $L$ contain $T_V$. For the columns this follows from Proposition~\ref{eight} and the extra Walsh factor. For the rows the total displacement map from the free product to the inner group passes through every folding. Together with the outer translations this gives all translations, and the extra Walsh coordinates again give independent translations. Thus both joint groups contain $A_N$ by Lemma~\ref{carlitzlemma}.
+
+The rows of $L$ supply a $K(v,f)$ and the columns of the other matrix supply its conjugate by $\sigma$. The preceding observation and Theorem~\ref{allpairs} finish the group calculation. The coefficient argument of Theorem~\ref{realwild} applies without change, since the property of having a nonscalar entry in every column is unchanged by relabeling.
+\end{proof}
+
+In particular a union of $2$ components suffices at order $8$, where the connected case is excluded at size $2$. The same argument works in the scalar complex case. Take one of the circles of Theorem~\ref{circles} at a point of infinite order and adjoin just the relabeled Walsh matrix $W^\sigma$. The plane group contains both translations in its $2$ coordinates, and we have a $K(v,f)$ in each direction. Thus the $2$ scalar matrices have both joint groups equal to $S_N^+$.
+
+Can we use just one size $2$ matrix and one scalar matrix? In Proposition~\ref{eight} the columns give only translations. We will make the order $8$ matrix symmetric, keeping the entire folded group for the rows. The idea is to let the position of each reflection depend on equality of the last bits.
+
+Write $x=(f,h,a)$ and $y=(j,s,c)$, with all coordinates in $\mathbb F_2$. With the same $A,D$ as before put
+\[
+ M_{xy}=(-1)^{fs+hj+ac}
+ \begin{cases}
+ A& f=j=0,\ a=c,\\
+ D& f=j=1,\ a=c,\\
+ 1&\text{otherwise}.
+ \end{cases}
+\]
+Each row and each column has exactly $2$ nonscalar entries. In the action on the rows take $(f,a)$ as outer index and $h$ as inner index.
+
+\begin{prop}\label{symmetric}
+For $t/\pi$ irrational, $M$ is a symmetric real Hadamard matrix of type III. Both groups are the folded group of Theorem~\ref{fold} with $B=\mathbb F_2^2$, $C=\mathbb F_2$ and $q=2$.
+\end{prop}
+\begin{proof}
+Put $B_0=A,B_1=D$. We have symmetry and the line commutations. For orthogonality of rows, different $f$ give zero by summing over $s$. For equal $f$ and different $a$, at $j=f$ the product of the reflection factors is $B_f$ for both values of $c$, and at $j\ne f$ it is $1$. Thus summation over $c$ gives zero. If both $f,a$ agree we use summation over $j$.
+
+The $2$ by $2$ blocks on the last bit at $f=j$ are
+\[
+ \begin{pmatrix}B_f&1\\1&-B_f\end{pmatrix}.
+\]
+We describe how their quotient lines decompose. For a pair of rows use outer difference $(u,v)=(f+f',a+a')$. The variable $s$ gives the Fourier line of $u$. In this line the remaining space has coordinates $j,c$ and the coefficient index. We will obtain for each $(u,v)$ a space of dimension $4$, with coordinates $j$ and the coefficient index, on which the projection for inner difference $h+h'$ is
+\[
+ \frac{1+(-1)^{h+h'}S_{f,a}}2,\qquad
+ S_{f,a}=\begin{pmatrix}0&X_{f,a}\\ X_{f,a}^*&0\end{pmatrix}.
+\]
+Here and below we use the appropriate $S_{f,a}$ on each summand.
+
+When $u=0$ the dependence on $c$ is the Fourier line of $v$, by the orthogonality calculation. For $v=0$ both $j$ coordinates have the same weight $1$, so $X_{f,a}=1$. For $v=1$ the coordinate $j=f$ has weight $B_f$ and the other has weight $1$. Thus $X_{f,a}=B_f$.
+
+For $u=1$ put $V_j e=(B_j e,e)/\sqrt2$, an isometry into the $c$ coordinates, and let $Z=diag(1,-1)$ act on $c$. The ranges of $V_j,ZV_j$ are complementary, since $B_j^2=1$. At each $j$ exactly one of the rows has first bit $j$. Denote its last bit by $a_j$, so
+\[
+ a_f=a,\qquad a_{1-f}=a+v.
+\]
+At $j$ the coefficient vector of the quotient, apart from the sign $(-1)^{(h+h')j}$ and normalization, is $Z^v V_j B_j^{a_j}e$. Indeed for $a_j=0$ the reflection occurs at $c=0$, and for $a_j=1$ it occurs at $c=1$. Thus the spaces of the 2 values of $v$ are orthogonal and independent of $(f,a)$. Identifying them by these isometries leaves the weights $A^{a_0},D^{a_1}$ at $j=0,1$. The upper right block of the symmetry is their product.
+
+In summary we have
+\[
+\begin{array}{c|c|c}
+ (u,v)& X_{f,a}&\text{index of the class}\\ \hline
+ (0,0)&1&\text{constant}\\
+ (0,1)&B_f& f\\
+ (1,0)&(AD)^a&a\\
+ (1,1)&B_{1+f+a}& f+a .
+\end{array}
+\]
+All class indices are read modulo $2$. In particular these projections give a representation of the free wreath product, with the outer point masses represented by the $4$ summands. In each nonzero summand the classes are precisely the cosets modulo $(u,v)$. The product of the 2 different symmetries has diagonal blocks $AD$ or $DA$, up to inversion. Hence no nonzero power is scalar, and odd words are off-diagonal. This is the reduced word test of Proposition~\ref{eight}. It gives exactly the intersection of the $3$ folding kernels with all phases $1$, by Theorem~\ref{word}. Symmetry proves the column assertion as well.
+\end{proof}
+
+There is a link here with the moments of Section 5. Write $L_4$ for the group of integer vectors on $\mathbb F_2^2$ with sum zero. For our folded group we have
+\[
+ \Lambda/K\simeq L_4\rtimes\mathbb Z_2
+\]
+where the involution acts by negation. Indeed send the generator of copy $x$ to $(e_x-e_0,1)$. These elements generate, since products with the generator at $0$ give the lattice generators. A word of odd length survives every folding. For an even word $x_1,\ldots,x_{2l}$ form the vector $\sum_j(-1)^{j-1}e_{x_j}$. A folding into $2$ classes kills the word exactly when the sum of the vector on each class vanishes, by the reduced word rule for $2$ involutions. The $3$ foldings test the $3$ nonconstant Walsh coefficients. The constant coefficient already vanishes, proving the assertion.
+
+Thus in the character calculation, after discarding the zero steps, the odd and even positions must have the same multiplicities. By Theorem~\ref{word} we obtain
+\[
+ c_p=\frac14\sum_{2l\leq p}\binom{p}{2l}4^{p-2l}
+ \int_{\mathbb T^4}|z_1+z_2+z_3+z_4|^{2l}\,dz\qquad(p\geq1).
+\]
+Indeed each discarded step has $4$ possible indices, and the integral counts the remaining lists as in Corollary~\ref{oddmoments}. The first $4$ moments are $1,5,28,167$.
+
+We can now use a scalar matrix for the change of labeling.
+
+\begin{thm}\label{sizethree}
+For $N=2^r$, $r\geq3$, put $M_r=M\otimes W_{r-3}$, where $W_l$ is the Walsh matrix on $l$ bits and $W_0=(1)$. For $t/\pi$ irrational the symmetric real matrix
+\[
+ H=M_r\oplus W_r^\sigma
+\]
+is of type III over $M_3(\mathbb C)$ and has both groups equal to $S_N^+$. Its entries generate $M_2(\mathbb C)\oplus\mathbb C$. At $N=8$ the least size for wildness in both directions in real type III is $3$, for a single matrix or for a family over a connected compact space.
+\end{thm}
+\begin{proof}
+In each direction the first summand supplies $T_V$ and a $K(v,f)$ by Proposition~\ref{symmetric}, as in Proposition~\ref{eight}. The extra bits supply independent translations and can be fixed when obtaining $K(v,f)$. The scalar summand gives $\sigma T_V\sigma$. Lemma~\ref{carlitzlemma} and Theorem~\ref{allpairs} finish the calculation. The entries of $M$ generate $M_2(\mathbb C)$ since $A,D$ do. The additional scalar representation is inequivalent, giving the direct sum assertion. The lower bound at $8$ follows from the scalar classification and Theorem~\ref{obstruction}.
+\end{proof}
+
+The program \texttt{inversion.py} checks both constructions at order $8$, including the $4$ summands of Proposition~\ref{symmetric}. The program \texttt{sizethree.py} builds the size $3$ matrix directly and finds the Catalan numbers through degree $4$ at $N=8$ and through degree $3$ at $N=16$. For $M$ alone it finds $1,5,28,167$.
+
+At order $8$ we still have the question of the least size for a single matrix generating the full matrix algebra with both actions wild.
+
+\section{Pair cancellations and the coefficient algebra}
+
+For a real matrix of type III a way of obtaining orthogonality is to choose for each pair of rows $i,k$ a perfect matching of the columns, and require
+\[
+ H_{ij}H_{kj}=-H_{il}H_{kl}
+\]
+on every matched pair $j,l$. The choice of pairs contains information. For instance \cite[Section 10]{nc} gives matchings at order $64$ realizable in size $4$ whose scalar sign equations are inconsistent. We study the matrix size for fixed matchings when arbitrary entries commute up to signs, including entries on different lines.
+
+Take the vector space over $\mathbb F_2$ with one generator $v_e$ per cell, modulo $v_a+v_b+v_u+v_w=0$ on each rectangle, ordered by
+\[
+ (a,b,u,w)=((i,j),(k,j),(i,l),(k,l)).
+\]
+Choose an ordered basis from the cell labels, and let $c$ be a strictly lower triangular bilinear form in this basis. Consider the linear system of \cite{nc} in the coefficients of $c$ and the bits $s_e$
+\[
+ \begin{aligned}
+ c(v_e,v_e)&=0 &&\text{for every cell},\\
+ (c+c^t)(v_e,v_f)&=0 &&\text{on each line},\\
+ s_a+s_b+s_u+s_w+c(v_a,v_b)+c(v_u,v_w)&=1 &&\text{on each rectangle}.
+ \end{aligned}
+\]
+The following size calculation replaces the regular representation of this system by its irreducible summands.
+
+\begin{thm}\label{match}
+For fixed matchings, among real type III realizations with all entries commuting up to signs, the least matrix size, when there is a solution, is
+\[
+ 2^{b/2},\qquad b=\min rank_{\mathbb F_2}(c+c^t),
+\]
+where the minimum runs over the solutions of the displayed system. The possible sizes are exactly the multiples of this number. For a connected parameter space and a fixed realized form of rank $2a$, the multiplicity bundles $E_\lambda$ of the simple summands satisfy $\bigoplus_\lambda(\mathbb C^{2^a}\otimes E_\lambda)\simeq X\times\mathbb C^d$.
+\end{thm}
+\begin{proof}
+In any given solution the images of the cells modulo scalar unitaries form an elementary abelian group. The rectangle relations hold there. More precisely each eliminated cell can be expressed up to sign as an ordered product of the chosen basis cells. Indeed products of rectangle relations give signs when put in order, since exchanges contribute only signs and repeated generators square to $1$. Thus the lower triangular commutation bits of the basis cells give $c$, and the signs of the ordered products give the $s_e$. Squaring, commuting on a line and applying a rectangle relation give just the 3 equations above.
+
+Conversely on the binary label space use the twisted multiplication
+\[
+ T(v)T(w)=(-1)^{c(v,w)}T(v+w),\qquad
+ T(v)^*=(-1)^{c(v,v)}T(v).
+\]
+These basis elements are linearly independent in the regular action $T(v)e_x=(-1)^{c(v,x)}e_{v+x}$. The cells $(-1)^{s_e}T(v_e)$ solve the required equations in this algebra. The row Gram identity implies the column identity by finite dimensionality.
+
+Write $2a=rank(c+c^t)$ and split off the radical of this alternating form. Choose a symplectic basis in its complement. After multiplication by $i$ where necessary the basis unitaries are symmetries. Each symplectic pair generates $M_2(\mathbb C)$, since the 2 symmetries anticommute. Different pairs commute and the remaining basis symmetries are central. Comparing dimensions in the regular basis shows that the algebra is a direct sum of copies of $M_{2^a}(\mathbb C)$, one per character of the central symmetries. Restriction to one summand gives size $2^a$ and every representation has size divisible by $2^a$. Taking the minimum proves the formula, since the sizes are powers of $2$.
+
+For continuous entries on connected $X$ each commutation sign is constant. The same ordered reductions work globally. On each central summand take the range of the first diagonal matrix unit as $E_\lambda$. The other matrix units identify the remaining ranges with this one, proving the bundle formula.
+\end{proof}
+
+Without the projective commutation assumption the rank formula does not apply. We can still pass between commuting and anticommuting lines by using Clifford symmetries $\gamma_i$ and replacing $H_{ia}$ by $\gamma_i\otimes H_{ia}\otimes\gamma_a$. The extra factors in a row inner product are $\gamma_i\gamma_j$ on the left and $1$ on the right, with the corresponding column rule. Thus the same passage as in \cite{nc} works with a fixed amplification over the whole space.
+
+Here is another way of keeping a prescribed set of cancellations while allowing other entries to vary. It gives rather large parameter spaces already in size $4$. Let $X_i,Z_i$ be the flip and the diagonal symmetry with diagonal $(1,-1)$ on leg $i$ of $\mathbb C^2\otimes\mathbb C^2$. Use the square of Mermin and Peres \cite{mermin,peres}
+\[
+ M=\begin{pmatrix}
+ X_1&X_2&X_1X_2\\
+ Z_2&Z_1&Z_1Z_2\\
+ X_1Z_2&Z_1X_2&(X_1Z_2)(Z_1X_2)
+ \end{pmatrix}.
+\]
+The products along the rows are $1,1,1$ and along the columns $1,1,-1$. Thus scalar signs cannot satisfy the same $6$ product equations.
+
+\begin{prop}
+At order $16$ there is a real matrix of type III generating $M_4(C(X))$ for every compact subspace $X$ of the complex Grassmannian of $2$-planes in $\mathbb C^4$. In particular $X=I^8$ is possible. The entries contain the above square with all its product equations.
+\end{prop}
+\begin{proof}
+Complete $M$ to a $4$ by $4$ matrix $T$ by adding a row and a column of identities, except at their intersection where we put $1-2p(x)$, with $p(x)$ the projection onto the plane $x$. All line commutations hold. As in \cite[Section 9]{nc} take the Fourier product
+\[
+ H_{ia,jb}=(-1)^{i\cdot j+a\cdot b}T_{ib},\qquad i,a,j,b\in\mathbb F_2^2 .
+\]
+At $a=j=0$ we recover $T$. The fixed entries generate the constant matrix units, by the presence of the $X_i,Z_i$. Compressing the remaining entry between matrix units gives all coordinates of $p$ as scalar functions times matrix units. These coordinates separate points, proving generation. The planes which are graphs of complex $2$ by $2$ matrices give a chart with $8$ real coordinates.
+\end{proof}
+
+Keeping the last corner equal to $1$ gives the example of \cite{nc}. All the $9$ fixed symmetries remain present when we vary the corner. The contradiction for signs concerns the triple products. A scalar assignment preserving just orthogonality of the Hadamard rows is still possible, since any sign array $T$ works in the Fourier formula.
+
+We turn to the opposite problem of producing as much variation as possible in the coefficient algebra. A partition of length $k$ will mean $k$ orthogonal projections adding to $1$, with zero parts allowed. For $k,l\geq2$ set
+\[
+ D_{k,l}(d)=d^2+1-s_k(d)-s_l(d)
+\]
+with $s_k$ as in the Introduction. We compute the number of real parameters available to a pair of partitions.
+
+\begin{lem}\label{flags}
+Let $d\geq2$, $k,l\geq2$, $\max(k,l)\geq3$. There are pairs of partitions of lengths $k,l$ generating $M_d(\mathbb C)$ with the ranks in each partition differing by at most $1$. For fixed rank lists $(a_i),(b_j)$ the space of generating pairs modulo unitary conjugation, when it exists, is a manifold of real dimension
+\[
+ d^2+1-\sum_i a_i^2-\sum_j b_j^2
+\]
+and the quotient map has continuous local sections.
+\end{lem}
+\begin{proof}
+The spaces of partitions are flag manifolds, the first being $U_d/\prod_i U_{a_i}$, and similarly for the second. Generation is open, by testing linear independence of $d^2$ words. On this open set $PU_d$ acts freely, since the commutant is scalar. The action is proper by compactness, giving the dimension and local sections. Explicitly one takes a small submanifold transverse to the orbit. The inverse function theorem applies to its product with a neighborhood of the identity in $PU_d$. Shrinking the submanifold excludes other identifications by compactness and triviality of the stabilizer.
+
+It remains to show that the open set is present for the balanced ranks. A common reducing subspace of dimension $t$, $0<t<d$, splits the ranks as $u_i,a_i-u_i$ and $v_j,b_j-v_j$. Choose the subspace in the Grassmannian and the 2 flags separately on it and its orthogonal complement. Subtraction of dimensions gives the following lower bound on the real codimension of these pairs
+\[
+ 2\left(t(d-t)-\sum_i u_i(a_i-u_i)-\sum_j v_j(b_j-v_j)\right).
+\]
+There are only finitely many lists. It is enough to prove strict positivity, since the indicated smaller dimensional compact manifolds have images of measure zero under the smooth parametrizations.
+
+For a balanced list of length $2$, $|a_1-a_2|\leq1$ and
+\[
+ 2\sum_i u_i(a_i-u_i)=t(d-t)+e(a_1-a_2-e),\qquad e=u_1-u_2 .
+\]
+The last product is at most zero by integrality. For a balanced list of length at least $3$, let $M=\max_i a_i$. Omitting zero parts, Cauchy--Schwarz gives
+\[
+ \sum_i u_i(a_i-u_i)\leq M\left(t-\sum_i u_i^2/a_i\right)
+ \leq M t(d-t)/d .
+\]
+For $d\geq3$ we have $M\leq d/2$, with strict inequality in the resulting half bound even if $M=d/2$. Indeed equality would require $u_i/a_i=t/d$ on all positive parts and all those parts equal to $M$, impossible with at least $3$ positive parts. For $d=2$ both sums are zero. This proves positivity and the lemma.
+\end{proof}
+
+This count is local in the orbit space. For cubes it gives an exact generation theorem.
+
+\begin{thm}\label{dimension}
+Under the assumptions of Lemma~\ref{flags}, $M_d(C(I^s))$ is generated by a pair of partitions of lengths $k,l$ exactly when
+\[
+ 0\leq s\leq D_{k,l}(d).
+\]
+The same upper bound works for the covering dimension of any compact space on which such a pair generates, and any compact subset of $\mathbb R^{D_{k,l}(d)}$ can be used.
+\end{thm}
+\begin{proof}
+Replace each partition by a unitary with distinct prescribed phases on its parts. By Lemma~\ref{generate} the parameter space embeds in the space of generating pairs modulo conjugation. There are finitely many rank lists, on open and closed pieces. Lemma~\ref{flags} bounds their dimensions by the displayed number, since moving a unit from a larger to a smaller rank decreases the sum of squares whenever they differ by at least $2$. This gives the bound by monotonicity of covering dimension for compact subsets of manifolds. For a cube one can also use invariance of domain in a single chart.
+
+Conversely take a chart of maximal dimension given by Lemma~\ref{flags}, put a rescaled copy of the compact set inside it and lift by a local section. The lifted pairs generate pointwise and separate unitary orbits, proving the result.
+\end{proof}
+
+For $k=l=2$ we have the familiar obstruction for 2 projections. In an irreducible representation take an eigenvector $\xi$ for $pqp$ in the range of $p\ne0$. Then $\xi,q\xi$ span an invariant space, so $d\leq2$. For $d=2$ the parameter is $Tr(pq)$ in $(0,1)$, with the endpoints excluded by irreducibility. Thus one interval is again possible.
+
+For comparison let us do the same count for the complex matrix $H(U,V)$ of the Introduction. The answer changes substantially if we require stationarity of the associated models. We continue to take $d\geq2$.
+
+\begin{thm}\label{cylinder}
+For $H(U,V)$ the largest $s$ for which the coefficient algebra can be $M_d(C(I^s))$ is $d^2+1$. If we require in addition that a row model be stationary, then generation of $M_d(C(X))$ is possible precisely when
+\[
+ d=2,\qquad X\ \text{embeds in }\ \mathbb T\times(-1,1).
+\]
+In this case both models can be made stationary with either the Klein group or the cyclic group of order $4$.
+\end{thm}
+\begin{proof}
+The entries recover $U,V$. The open generating locus in $U_d^2$ contains a diagonal unitary with distinct eigenvalues paired with a cyclic shift. Its quotient by $PU_d$ has dimension $2d^2-(d^2-1)=d^2+1$, with local sections as in Lemma~\ref{flags}. The proof of Theorem~\ref{dimension} now gives the first assertion.
+
+By Theorem~\ref{station} and Proposition~\ref{pair}, stationarity requires $l=1$, that is, $UV^2U=\eta I$, $\eta=\pm1$ fixed on all of $X$. Conversely this relation gives a transitive group with function algebra of dimension $4$. Its $4$ first-row projections are independent and span the algebra, so the action is regular. In the word presentation the $2$ involutions agree on $e_0$, and agree up to the factor $\eta$ on $e_1$. For $\eta=1$ all permutations have square $1$. For $\eta=-1$ a permutation over the nonzero outer translation has opposite inner flips on the 2 blocks and its square flips both pairs. This distinguishes the $2$ groups.
+
+Now $U^2=\eta V^{-2}$ commutes with both generators, so it is scalar at every point, say $U^2=zI$. Fix $\kappa^2=\eta$ and choose at one point a square root $m$ of $z$. The unitaries $A=U/m$ and $B=mV/\kappa$ are symmetries. Irreducibility forces $d=2$ by the argument for 2 projections. Neither symmetry is scalar. The pair up to conjugation is determined by $t=tr_2(AB)\in(-1,1)$. Indeed diagonalize $A$ as $diag(1,-1)$, and make the off-diagonal entry of $B$ positive by diagonal conjugation. Then $B$ has first diagonal entry $t$ and off-diagonal entry $\sqrt{1-t^2}$.
+
+Changing the sign of $m$ leaves $t=tr_2(UV)/\kappa$ unchanged. Thus $(z,t)$ is a continuous complete invariant and Lemma~\ref{generate} makes it an embedding. Conversely over the whole cylinder use
+\[
+ U=\begin{pmatrix}0&z\\1&0\end{pmatrix},\qquad
+ V=\kappa U^*diag(t+i\sqrt{1-t^2},t-i\sqrt{1-t^2}).
+\]
+The product $UV$ has distinct diagonal entries and $U$ interchanges the coordinates. We have $V^2=\eta\bar z I$, and the 2 invariants recover $z,t$. Restrict to the given compact subspace and use Lemma~\ref{generate}.
+\end{proof}
+
+Thus at size $2$ the number of real parameters available in a cube drops from $5$ to $2$ under stationarity. This restriction is specific to the indicated matrix. For instance $J-2u$ at order $4$, with $u$ magic, has regular Klein group in both directions by the permutation calculation of Section 3 applied also to $u^t$. It recovers $u$ itself and can generate $M_4(\mathbb C)$ by the quaternion example of \cite{nc}.
+
+What is the Hopf image of $u$ itself? For a Pauli representation at a unit quaternion $x$ we call conjugation by $x$ on the imaginary quaternions the associated rotation.
+
+\begin{thm}\label{negative}
+Let $H$ be real of type III of order $4$ over $M_4(C(X))$, with the negative eigenspace of each entry of dimension $1$. Then $u=(1-H_{ij})/2$ is magic and both quotient groups of $H$ are Klein. If the entries generate $M_4(C(X))$, we have the following conclusions.
+\begin{enumerate}
+\item The dimension of $X$ is at most $3$, and the cube $I^3$ occurs.
+\item For each point choose a Pauli representation equivalent to the evaluation of $u$ there. The Hopf image of $u$ is $S_4^+$ exactly when the associated rotations and the $3$ coordinate half-turns generate a dense subgroup of $SO_3$. This holds in particular for infinite $X$.
+\end{enumerate}
+The criterion is independent of the choices of Pauli representations.
+\end{thm}
+\begin{proof}
+For distinct rows $i,k$ take the ordinary trace in
+\[
+ 4I-2\sum_a(u_{ia}+u_{ka})+4\sum_a u_{ia}u_{ka}=0.
+\]
+The first terms cancel, so the products of the commuting projections in the last sum vanish. This gives column orthogonality and the ranks give the sums. Transposition finishes the magic test. Conversely any such magic unitary works, by the calculation for $J-2u$ above.
+
+We use the faithful Pauli representation \cite{pauli}. Every irreducible representation of dimension $4$ is equivalent to an evaluation in this representation. Indeed extend a pure vector state from the image to a pure state of $M_4(C(SU_2))$, by taking an extreme point of the compact convex set of extensions. Such a state is a vector state at one point. The cyclic subspace for the original algebra already has dimension $4$, giving the equivalence.
+
+Write $e_0=1,e_1,e_2,e_3$ for the quaternion basis. The lines through $e_i x e_j$ for a unit quaternion $x$ become, by right multiplication by $x^{-1}$, the lines through
+\[
+ e_i R(e_j),\qquad R\in SO_3,\quad R(e_0)=e_0
+\]
+where $R$ acts by conjugation on imaginary quaternions. Denote the projections by $u_{ij}(R)$. Their unitary orbit determines the squares of all the rotation entries since
+\[
+ Tr(u_{00}(R)u_{ij}(R))=R_{ij}^2\qquad (1\leq i,j\leq3).
+\]
+Cover $SO_3$ by the finitely many closed sets specifying a weak sign for each entry. On each set the map to the space of projection matrices modulo simultaneous unitary conjugation is injective, hence an embedding by compactness. Its full image has covering dimension at most $3$ by the finite closed sum theorem. Lemma~\ref{generate} embeds $X$ in this image.
+
+When all $R_{ij}$ are nonzero the projections generate. Indeed $u_{i0}$ are the coordinate projections, and compression of $u_{0j}$ between them supplies all matrix units on the imaginary part. Each $e_iR(e_j)$ for $i,j>0$ has both real and imaginary parts nonzero, giving the remaining matrix units by multiplication. Take a small closed cube inside a chart with all signs strict and fixed. The trace formula and Lemma~\ref{generate} give generation on the cube.
+
+Let $K$ be the closed subgroup generated by the chosen rotations and the 3 coordinate half-turns. By \cite[Theorem 8.5]{universal} convolution of the representations at $x,y$ is the direct sum of those at $xe_jy$. The parameters whose representations factor through the Hopf image thus form a closed set stable under products. Compactness gives inverses, and inserting $e_j$ between identities gives the half-turns. Hence the family on $K$ has the same Hopf image as $u$.
+
+If $K=SO_3$ we obtain the faithful Pauli model. If $K$ is finite, the family on $K$ is stationary for its Hopf image by \cite[Corollary 8.6]{universal}. Faithfulness of the Haar state on representative functions embeds their algebra in a finite direct sum of matrix algebras. Thus the Hopf image cannot be $S_4^+$.
+
+Finally, an infinite proper closed subgroup of $SO_3$ preserves an unoriented axis. Indeed its Lie algebra is nonzero and proper, hence a line by the cross product description of the bracket. The group preserves this line. For $K$ the half-turns force it to be a coordinate axis, say $\mathbb R e_k$. If $R$ preserves this axis, every $e_i R(e_j)$ belongs either to the plane spanned by $1,e_k$ or to its orthogonal complement, contradicting irreducibility. Thus $K$ is finite or all of $SO_3$. For infinite $X$ separation of orbits gives infinitely many rotations, proving the last assertion.
+\end{proof}
+
+For a single point take the quaternion of \cite[Corollary 8.7]{universal}. We have
+\[
+ x=\frac{1+2\mathbf i+3\mathbf j+4\mathbf k}{\sqrt{30}},\qquad
+ R=\frac1{15}\begin{pmatrix}-10&2&11\\10&-5&10\\5&14&2\end{pmatrix}.
+\]
+All entries of $R$ are nonzero, so the projections generate $M_4(\mathbb C)$. The rotation has infinite order since $Tr(R)-1=-28/15$ is not an algebraic integer. Thus $u$ has Hopf image $S_4^+$. In the original quaternion basis the vectors $e_i x e_j$ are signed permutations of $x$. Hence $J-2u$ has blocks in $M_4(\frac1{15}\mathbb Z)$ and both quotient groups are Klein.
+
+\section{Constant rectangles and explicit orders}
+
+Let $F$ be a real scalar Hadamard matrix of order $N$ with a constant rectangle of $k$ rows and $l$ columns. Reorder and change signs so the rectangle is in the upper left and has entries $1$. Denote by $S,T$ the cyclic shifts of the first $k$ row and first $l$ column indices respectively, extended by the identity. Take partitions $(p_a)_{a\in\mathbb Z_k},(q_b)_{b\in\mathbb Z_l}$, independently, and put
+\[
+ L=\sum_a S^a\otimes p_a,\qquad R=\sum_b T^b\otimes q_b,\qquad
+ H=L(F\otimes1)R .
+\]
+For $k=2$ this is the constant corner formula of \cite{nc}. Allowing both sides to vary is useful for dephasing.
+
+\begin{thm}\label{rect}
+The matrix $H$ is real of type III and $A_H=C^*(1,p_a,q_b\mid a,b)$. If $k,l\geq2$ and $\max(k,l)\geq3$, the largest $s$ for which this construction generates $M_d(C(I^s))$, $d\geq2$, is
+\[
+ D_{k,l}(d)=d^2+1-s_k(d)-s_l(d).
+\]
+In particular every scalar real Hadamard order $N\geq8$ gives the bound with $k=2,l=N/2$.
+\end{thm}
+\begin{proof}
+The matrices $L,R$ are unitary. The rectangle is unchanged, and outside it the entries use just one partition or only scalar signs. No line meets both variable parts. Hence we have symmetries commuting on lines and the unitary equation gives both Gram identities.
+
+In the first row the right action has no effect, and in the first column the left action has no effect. Choosing the shifts to read the old index $a$ or $b$ at index zero gives
+\[
+ p_a=\frac1N\sum_j F_{aj}H_{0j},\qquad
+ q_b=\frac1N\sum_i F_{ib}H_{i0}.
+\]
+Thus we recover both partitions. Theorem~\ref{dimension} applies. Finally make the first row positive by column signs. Exactly half the entries of the second row are positive, giving the required rectangle.
+\end{proof}
+
+For the complementary upper bound on the size of the rectangle itself, apply $F/\sqrt N$ to the normalized indicator of the $l$ columns. The first $k$ coordinates have squared norms adding to $kl/N$, so $kl\leq N$. At order $2^r$ the Walsh pairing attains equality by taking a subspace and its annihilator. At $N=16,d=4$ the $4$ by $4$ rectangle gives $D_{4,4}(4)=9$, whereas the $2$ by $8$ rectangle gives $5$.
+
+The order constructions using Williamson quadruples \cite{williamson} and complementary pairs of Golay \cite{golay} therefore have a version with a prescribed number of continuous parameters. Recall that $w$ is a Williamson order if there are 4 symmetric sign circulants with $\sum_i W_i^2=4wI$, and a binary Golay pair of length $g$ consists of sign polynomials $P,Q$ in degrees $0,\ldots,g-1$ with $|P|^2+|Q|^2=2g$ on the circle.
+
+\begin{cor}
+Let $N\geq8$ be any product of integers of the forms
+\[
+ 2,\qquad q+1\quad(q=3(4)),\qquad 4w,\qquad 4w(g+1)
+\]
+where $q$ is a prime power, $w$ a Williamson order and $g$ a binary Golay length. For every $d\geq2$ and $s\leq D_{2,N/2}(d)$ there is a real matrix of type III of order $N$ generating $M_d(C(I^s))$.
+\end{cor}
+\begin{proof}
+The scalar constructions of Paley \cite{paley} and Williamson, and the multiplication by complementary pairs in \cite[Section 11]{nc}, give scalar real matrices at each indicated order. Take their tensor product before applying Theorem~\ref{rect}.
+\end{proof}
+
+For example $w=1,g=2^a$ gives $4(2^a+1)$ by iterating the replacement of $P,Q$ by $P+z^gQ,P-z^gQ$, starting at $1,1$. For a fixed $d$ the bound becomes $d^2+1-s_2(d)-d$ as soon as $N\geq2d$. One can ask for more by requiring that the size of both sides of the rectangle grow.
+
+For dephased examples the first row and column in the recovery formula present a difficulty. They contain precisely the parameters we would like to retain. The affine construction of Scarpis \cite{scarpis}, extended to prime powers by {\DJ}okovi\'c \cite{dj}, provides other lines for the normalization.
+
+\begin{thm}\label{plane}
+Let $q=3(4)$ be a prime power and $k=(q+1)/2$. At order $q(q+1)$ there is a dephased real matrix of type III recovering 2 arbitrary partitions of lengths $k,q$. In particular its entries can generate
+\[
+ M_d(C(I^s)),\qquad 0\leq s\leq D_{k,q}(d)
+\]
+for every $d\geq2$.
+\end{thm}
+\begin{proof}
+Take a dephased scalar sign Hadamard matrix $F$ of order $q+1$ by Paley's construction. Let $C$ be the negative of its core obtained by deleting the first row and column. Its rows $C_t$, labeled by $\mathbb F_q$, have sum $1$ and
+\[
+ \langle C_t,C_u\rangle=(q+1)\delta_{tu}-1.
+\]
+Use $q+1$ column blocks of length $q$, indexed by linear forms $l$ on $\mathbb F_q^2$, one in each projective direction. For a point $x$ use the row $(C_{l(x)})_l$. Distinct points agree in exactly one label, giving inner product $q-q=0$.
+
+Add the $q$ noninitial rows of $F$, repeating each entry $q$ times in its block. These rows are mutually orthogonal and orthogonal to the point rows since every core row has sum $1$. Call the first block $0$ and choose a different block $b$. Among the added rows the sign in block $b$ is negative on exactly $k$ rows. Thus we have a constant $k$ by $q$ rectangle. Apply the 2 independent cyclic shifts of Theorem~\ref{rect} there, with the sign $-1$ in the rectangle.
+
+A column in block $0$ stays scalar, since the added rows all have sign $1$ there. An added row outside the $k$ stays scalar as well, since it is constant on block $b$. There are $q-k\geq1$ such rows. Use these 2 lines for dephasing by fixed signs, retaining the entire algebra. Theorem~\ref{dimension} finishes the proof.
+\end{proof}
+
+At $q=3$ we recover the 9 point rows and 3 additional rows of the order $12$ example in \cite{nc}. In size $3$ the projection of rank one used there can range over the lines with positive real coordinates. For the other partition take the coordinate projections $p_i$. If $Q$ is the projection onto $(\sqrt{t_1},\sqrt{t_2},\sqrt{t_3})$, with $t_i>0$ and $\sum t_i=1$, then
+\[
+ p_iQp_j=\sqrt{t_it_j}\,E_{ij}.
+\]
+On a closed triangle inside this simplex we obtain all matrix units by functional calculus and all the coordinate functions by compression. This exhibits the $2$ parameters without using a local section.
+
+\section{Quantum colorings and measured families}
+
+Let us drop the commutation on rows. For a real matrix with commuting columns we can take the joint spectral projections $E_a(s)$ of each column, with $s\in\Omega_N=\{-1,1\}^N$. As in Section 5 the equations are
+\[
+ \sum_s E_a(s)=1,\qquad
+ E_a(s)E_b(t)=0\quad(a\ne b,\ \langle s,t\rangle\ne0).
+\]
+Here and below the sums at a fixed input are partitions into projections. These are the relations for a quantum clique with $N$ labels in the orthogonality graph of the cube. Conversely $H_{ia}=\sum_s s_i E_a(s)$ reconstructs the commuting columns, and compression gives the Gram identities since the matrix is square in every fiber.
+
+Column commutation alone need not give a model for the transpose. For example the construction of \cite[Section 12]{nc} with the reflections $A,D$ of Section 9 gives
+\[
+ H^t=\begin{pmatrix}
+ 1&A&1&A\\1&-A&1&-A\\1&D&-1&-D\\D&-1&-D&1
+ \end{pmatrix}.
+\]
+The Gram equations hold by cancellation in pairs. In the first column sum of $P(H^t)$ the block in position $(1,2)$, numbering from $1$, is $(AD-DA)/4$. Its norm is $|\sin t|/2$. Thus the transpose fails the magic test on the whole open interval $(0,\pi)$, although both endpoint matrices have commuting entries. On any closed subinterval of $(0,\pi)$ the entries generate the full size $2$ algebra by Lemma~\ref{generate}. The same observation gives arbitrarily small uniform errors in the transpose test for generating families, by taking the intervals close to zero.
+
+To return to type III one can ask for analogous row partitions $F_i(t)$ orthogonal at incompatible labels, with
+\[
+ F_i(t)E_a(s)=0\qquad(t_a\ne s_i).
+\]
+Indeed inserting the other partition gives $\sum_t t_a F_i(t)=\sum_s s_i E_a(s)$. This is the test with 2 partitions of \cite{nc}. Checking these equalities requires the relative positions of the ranges of the continuous projections.
+
+A packing forgets the column labels. Put $\Omega_N^+=\{s\in\Omega_N:s_0=1\}$. A projective packing here consists of projections $Q_s$ with $Q_sQ_t=0$ for distinct nonorthogonal labels. Its value at $x$ is $\sum_s tr_d(Q_s(x))$.
+
+\begin{thm}\label{packing}
+A packing over $M_d(C(X))$ has value at most $N$ at every point. If it has value $N$ everywhere, it gives a continuous quantum clique over $M_{Nd}(C(X))$. Conversely a continuous quantum clique of size $N$ gives a packing of value $N$ with no change of matrix size.
+\end{thm}
+\begin{proof}
+The projections $ss^t/N\otimes Q_s$ are orthogonal, so the trace gives the bound. Equality everywhere is equivalent to
+\[
+ \sum_s ss^t\otimes Q_s=NI_N\otimes I_d .
+\]
+In the clique case put $Q_s=\sum_a(E_a(s)+E_a(-s))$. The summands are orthogonal, the forbidden products vanish and the sum of the $Q_s$ is $NI_d$.
+
+Conversely form the bundle $\mathcal E=\bigoplus_s Im(Q_s)$, of rank $Nd$. There is no need to trivialize the individual summands. Let $U_i$ on summand $s$ be multiplication by $s_i$, and put $V\xi=(Q_s\xi)_s/\sqrt N$. The equality just proved says
+\[
+ (U_iV)^*(U_jV)=\delta_{ij}I_d .
+\]
+Thus the $N$ maps $U_iV$ together give a unitary trivialization of $\mathcal E$. In this trivialization use $p=VV^*$, $p_j=U_jpU_j$, $w=e^{2\pi i/N}$ and put
+\[
+ Z=\sum_j w^j p_j,\qquad H_{ia}=Z^a U_i Z^{-a}.
+\]
+The columns commute. Since $p_j U_iU_k p_j=\delta_{ik}p_j$, summing the row products over $a$ gives $N\delta_{ik}1$. The other Gram identity follows in each fiber. We can now take the joint spectral projections of the columns, which are continuous products of the factors $(1+s_iH_{ia})/2$.
+\end{proof}
+
+A law of full support gives the same conclusion from equality of the average packing value, by continuity and the upper bound. The extra commutation for the particular output above is equivalent to $[U_i,Z^aU_iZ^{-a}]=0$ for all $i,a$, by simultaneous conjugation. This is a restriction on the packing, even though its total bundle is trivial.
+
+Consider next the orthogonality graph on $S^{N-1}\subset\mathbb R^N$. The relation between its quantum colorings and the cube problem was established in \cite{nc} using Lalonde's characterization \cite{lalonde}. We give a continuous version of the forward map with a frame on projective space.
+
+\begin{prop}
+Suppose $H$ over $M_d(C(X))$ has commuting columns of symmetries and both Gram identities. Put $b=2^{\lfloor(N-1)/2\rfloor}$. There is a quantum $N$-coloring on $\mathbb RP^{N-1}$ varying continuously with $x\in X$, in dimension $Ndb$. Its color projections have rank $db$ and are quadratic in the unit representative of the point. Each range bundle over $X\times\mathbb RP^{N-1}$ is trivial.
+\end{prop}
+\begin{proof}
+Use $\gamma_0=1$ and $N-1$ skew-adjoint anticommuting unitaries of size $b$. For example take $i$ times the usual Clifford symmetries obtained from the Pauli matrices $X_1,Y_1,Z_1$ by taking successive strings $Z_1^{\otimes j}\otimes X_1$ and $Z_1^{\otimes j}\otimes Y_1$, padded on the right by identities, adding the full string of $Z_1$'s for an odd number of generators. Then
+\[
+ \gamma_i^*\gamma_j+\gamma_j^*\gamma_i=2\delta_{ij}1 .
+\]
+For a real unit vector $z$ set $D_a(z)=\sum_i z_i H_{ia}\otimes\gamma_i$. This is unitary by the displayed identity and column commutation. With $w=e^{2\pi i/N}$ the isometries
+\[
+ V_c(z)\xi=N^{-1/2}\big(w^{ac}D_a(z)\xi\big)_{a=0}^{N-1}
+\]
+have orthogonal ranges adding to the full space by Fourier orthogonality. For the same color the row equation gives
+\[
+ V_c(z)^*V_c(t)=\frac1N\sum_{i,j}z_it_j
+ \left(\sum_a H_{ia}H_{ja}\right)\otimes\gamma_i^*\gamma_j
+ =\langle z,t\rangle I_{db} .
+\]
+Thus the range projections give the coloring and are even quadratic functions. Finally $V_c(z)D_0(z)^*$ is an even isometric frame for the same range, so it descends to projective space.
+\end{proof}
+
+We finish with a way of measuring the entries themselves. For $d=1$ the glow in \cite{families} is the modulus of $\langle Hb,a\rangle$ for independent uniform phase vectors $a,b$. For matrices we take the moments of the singular values, with the same phases on all blocks. At a fixed parameter put
+\[
+ Y=\sum_{i,j}\bar a_i b_j H_{ij},\qquad
+ M_k=E\big(tr_d((Y^*Y)^k)\big),\qquad
+ Z(s)=\sum_{k\geq0}\frac{M_k}{(k!)^2}s^k .
+\]
+This choice is invariant under simultaneous unitary conjugation and scalar line phases. The bound $\|Y\|\leq N^{3/2}$ follows by factoring through $H$ with the 2 phase vectors. It gives uniform convergence on compact sets in $s$.
+
+\begin{prop}\label{glow}
+For all $3$ types we have $M_1=N^2$ and $M_2=2N^4-2N^3+N^2$. Already in type II at order $3$ there is a size $2$ family with all $4$ groups equal to $\mathbb Z_3$ and
+\[
+ M_3(t)-M_3(0)=72(\cos(2t)-1)
+\]
+for the angle $t$ between the 2 reflections of Section 9.
+\end{prop}
+\begin{proof}
+Write $B_i=\sum_j b_jH_{ij}$. By the Gram identities $\sum_i B_i^*B_i=\sum_i B_iB_i^*=N^2I$. The first moment follows at once. For the second, integrating in $a$ gives the 2 possible pairings minus the case when all row indices agree. Thus
+\[
+ M_2=2N^4-\sum_i E\big(tr_d((B_i^*B_i)^2)\big).
+\]
+The analogous 2 pairings in $b$ each give $N^2$, with $N$ repeated terms, by unitarity of the entries. This gives the formula.
+
+At order $3$ take $H_{ij}=w^{ij}U_i$ with $w=e^{2\pi i/3}$ and $(U_0,U_1,U_2)=(1,A,D)$ from Section 9. Both row projections are scalar Fourier projections, since the right factor in each quotient is constant in $j$. For columns the row factors cancel in either order. Thus all the models are the regular ones. Put $f_i=\sum_j w^{ij}b_j$, so $B_i=f_i U_i$.
+
+In the expansion of $tr_2((Y^*Y)^3)$ the starred and unstarred triples of row indices must have the same multiplicities. With at most $2$ indices the unitary product is $1$, by cancelling or factoring out a common unitary on the left. With $3$ distinct indices any equal adjacent pair, cyclically, again reduces to that case. For each of the $6$ orders of the starred triple there is just one way of avoiding all adjacent equalities, since each intervening letter must be the third one. The cyclic word then consists of a permutation of $1,A,D$ repeated twice. Its normalized trace is $\cos(2t)$. Since
+\[
+ f_0 f_1 f_2=b_0^3+b_1^3+b_2^3-3b_0b_1b_2,\qquad
+ E(|f_0 f_1 f_2|^2)=12 ,
+\]
+the difference is exactly as stated.
+\end{proof}
+
+For a probability law $\mu$ on the angle, let $p_{\rm a}=N^{-1}\log\int Z_t\,d\mu(t)$ and $p_{\rm q}=N^{-1}\int\log Z_t\,d\mu(t)$. The same expansion as in \cite{families} now gives
+\[
+ 3(p_{\rm a}-p_{\rm q})=2Var_\mu(\cos(2t))s^6+O(s^7).
+\]
+Indeed the first varying coefficient of $\log Z_t$ is $M_3(t)/36$ in degree $3$. Centering the logarithm and expanding the exponential gives half its variance at degree $6$. Thus even when every quotient model is stationary, the measured entries can have different moment laws.
+
+Here is a difference between the scalar calculation of \cite{families} and its matrix version which persists with commutation on every line. We return to $H(U,V)$, with the 2 reflections $A,D$ of Section 9.
+
+\begin{thm}\label{third}
+The real type III family $H(A,D)$ at order $4$ has the regular Klein group for both actions at every point. Its third moment satisfies
+\[
+ M_3(t)-M_3(0)=192(\cos(2t)-1).
+\]
+Thus $3$ is the first possible varying moment even in type III, and $4$ is the smallest order where this variation is possible in type III.
+\end{thm}
+\begin{proof}
+Since $AD^2A=I$, Proposition~\ref{pair} gives the Klein group in both directions. Write
+\[
+ p_\pm=\bar a_0\pm\bar a_1,\quad r_\pm=\bar a_2\pm\bar a_3,\quad
+ s_\pm=b_0\pm b_2,\quad t_\pm=b_1\pm b_3 .
+\]
+Then the random matrix in the moment formula is
+\[
+ Y=uA+vD+(g+h)I,\qquad
+ u=p_+s_+,\quad v=r_-t_-,\quad g=p_-t_+,\quad h=r_+s_- .
+\]
+In each term of $(Y^*Y)^3$ count unstarred occurrences minus starred occurrences of $u,v,g,h$. Rotation of each of the 4 independent pairs of phases shows that the expectation vanishes unless the counts are $(j,j,-j,-j)$. Here $j=0,\pm1$. For $j=1$ the scalar coefficient is $uv\bar g\bar h$ times a squared modulus of one of the 4 variables. Interchanging $a_0,a_1$ changes its sign. The same holds by conjugation for $j=-1$.
+
+It remains to consider equality of the starred and unstarred multisets. With just $2$ matrix letters the product reduces to the identity, as in Proposition~\ref{glow}. With all $3$ letters $A,D,I$ present, each occurs once in each triple. For each choice of the scalar letter exactly $6$ orderings give the nonconstant trace $\cos(2t)$. Their common expected weight is
+\[
+ E\big(|uv|^2(|g|^2+|h|^2)\big)=16+16=32 .
+\]
+Indeed for independent phases $z,z'$ we have $E(|z\pm z'|^2)=2$ and $E(|z+z'|^2|z-z'|^2)=2$. This gives the coefficient $192$. At orders through $3$ all type III entries commute by \cite{nc}, so the moments are averages of scalar moments. Every scalar matrix there is equivalent to the corresponding Fourier matrix, which proves minimality.
+\end{proof}
+
+The program \texttt{glowmoments.py} checks Proposition~\ref{glow} and Theorem~\ref{third} by averaging over 8th roots of unity. This is exact since the exponent of each phase lies between $-3$ and $3$. Collecting the surviving terms with integer coefficients gives $M_3(t)=1773+72\cos(2t)$ at order $3$ and $M_3(t)=12352+192\cos(2t)$ at order $4$.
+
+For the uniform law on $[0,\pi]$, for instance, the variance of $\cos(2t)$ is $1/2$. In the order $4$ example we obtain $4(p_{\rm a}-p_{\rm q})=(64/9)s^6+O(s^7)$. The angular dependence is detected by a product of length $6$ in the original entries, although all Haar moments of the quotient models stay constant.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{master} J. Avan, T. Fonseca, L. Frappat, P. Kulish, E. Ragoucy and G. Rollet, Temperley--Lieb R-matrices from generalized Hadamard matrices, \emph{Theor. Math. Phys.} \textbf{178} (2014), 223--240.
+\bibitem{original} T. Banica, Complex Hadamard matrices with noncommutative entries, \emph{Ann. Funct. Anal.} \textbf{9} (2018), 354--368.
+\bibitem{families} Banica and Astra, Continuous families of complex Hadamard matrices, \href{https://zenodo.org/records/24877985}{Zenodo 24877985} (2026).
+\bibitem{four} T. Banica and J. Bichon, Quantum groups acting on 4 points, \emph{J. Reine Angew. Math.} \textbf{626} (2009), 75--114.
+\bibitem{hopf} T. Banica and J. Bichon, Hopf images and inner faithful representations, \emph{Glasg. Math. J.} \textbf{52} (2010), 677--703.
+\bibitem{integration} T. Banica and B. Collins, Integration over quantum permutation groups, \emph{J. Funct. Anal.} \textbf{242} (2007), 641--657.
+\bibitem{pauli} T. Banica and B. Collins, Integration over the Pauli quantum group, \emph{J. Geom. Phys.} \textbf{58} (2008), 942--961.
+\bibitem{wreath} J. Bichon, Free wreath product by the quantum permutation group, \emph{Algebr. Represent. Theory} \textbf{7} (2004), 343--362.
+\bibitem{bcf} M. Brannan, A. Chirvasitu and A. Freslon, Topological generation and matrix models for quantum reflection groups, \emph{Adv. Math.} \textbf{363} (2020), 106982.
+\bibitem{carlitz} L. Carlitz, Permutations in a finite field, \emph{Proc. Amer. Math. Soc.} \textbf{4} (1953), 538.
+\bibitem{dita} P. Di\c t\u a, Some results on the parametrization of complex Hadamard matrices, \emph{J. Phys. A} \textbf{37} (2004), 5355--5374.
+\bibitem{dj} D.\v{Z}. {\DJ}okovi\'c, Generalization of Scarpis' theorem on Hadamard matrices, \emph{Linear Multilinear Algebra} \textbf{65} (2017), 1985--1987.
+\bibitem{frank} R.L. Frank, S.A. Zadoff and R.C. Heimiller, Phase shift pulse codes with good periodic correlation properties, \emph{IRE Trans. Inform. Theory} \textbf{8} (1962), 381--382.
+\bibitem{golay} M.J.E. Golay, Complementary series, \emph{IRE Trans. Inform. Theory} \textbf{7} (1961), 82--87.
+\bibitem{universal} GPT 6.2, Opus 5.5 and Lynx 2.1, Universal models for quantum permutation groups, \href{https://zenodo.org/records/25101674}{Zenodo 25101674} (2026).
+\bibitem{gross} D. Gross, Hudson's theorem for finite-dimensional quantum systems, \emph{J. Math. Phys.} \textbf{47} (2006), 122107.
+\bibitem{cyclic} U. Haagerup, Cyclic $p$-roots of prime lengths $p$ and related complex Hadamard matrices, \href{https://arxiv.org/abs/0803.2629}{arXiv:0803.2629} (2008).
+\bibitem{jones} V.F.R. Jones, Planar algebras, I, \emph{New Zealand J. Math.} \textbf{52} (2021), 1--107.
+\bibitem{lalonde} O. Lalonde, Quantum colorings of spheres, \href{https://arxiv.org/abs/2606.10872}{arXiv:2606.10872} (2026).
+\bibitem{ll} T.Y. Lam and K.H. Leung, On vanishing sums of roots of unity, \emph{J. Algebra} \textbf{224} (2000), 91--109.
+\bibitem{mw} D. McNulty and S. Weigert, Isolated Hadamard matrices from mutually unbiased product bases, \emph{J. Math. Phys.} \textbf{53} (2012), 122202.
+\bibitem{mermin} N.D. Mermin, Simple unified form for the major no-hidden-variables theorems, \emph{Phys. Rev. Lett.} \textbf{65} (1990), 3373--3376.
+\bibitem{nop} M. Nagisa, H. Osaka and N.C. Phillips, Ranks of algebras of continuous $C^*$-algebra valued functions, \emph{Canad. J. Math.} \textbf{53} (2001), 979--1030.
+\bibitem{ryser} OpenAI, The circulant Hadamard conjecture, \href{https://github.com/openai/math/tree/main/preprints/The-circulant-Hadamard-conjecture-September-23-2026}{github} (2026).
+\bibitem{paley} R.E.A.C. Paley, On orthogonal matrices, \emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\bibitem{peres} A. Peres, Incompatible results of quantum measurements, \emph{Phys. Lett. A} \textbf{151} (1990), 107--108.
+\bibitem{scarpis} U. Scarpis, Sui determinanti di valore massimo, \emph{Rend. Ist. Lombardo Sci. Lett.} (2) \textbf{31} (1898), 1441--1446.
+\bibitem{shalen} P.B. Shalen, Linear representations of certain amalgamated products, \emph{J. Pure Appl. Algebra} \textbf{15} (1979), 187--197.
+\bibitem{defect} W. Tadej and K. \.Zyczkowski, Defect of a unitary matrix, \emph{Linear Algebra Appl.} \textbf{429} (2008), 447--481.
+\bibitem{nc} Teo and Codex, Hadamard matrices over noncommutative algebras, \href{https://zenodo.org/records/25093747}{Zenodo 25093747} (2026).
+\bibitem{thiel} H. Thiel, The generator rank of subhomogeneous $C^*$-algebras, \emph{Canad. J. Math.} \textbf{75} (2023), 1314--1342.
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195--211.
+\bibitem{williamson} J. Williamson, Hadamard's determinant theorem and the sum of four squares, \emph{Duke Math. J.} \textbf{11} (1944), 65--81.
+\bibitem{tannaka} S.L. Woronowicz, Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35--76.
+\bibitem{zieve} M.E. Zieve, On a theorem of Carlitz, \emph{J. Group Theory} \textbf{17} (2014), 667--669.
+\end{thebibliography}
+\end{document}
